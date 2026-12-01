@@ -1,0 +1,67 @@
+# Builds the ZIP for the OpenAI plugin directory, by hand only, and attaches it to a draft GitHub
+# release. It does not submit anything to OpenAI: a person uploads the ZIP in the dashboard
+# (review/submission.md).
+#
+# Run it from main with the input "release". The job waits for an approval in the plugin-release
+# environment, refuses a version that already has a release, runs the same checks as CI plus the
+# final-submission rules, then tags the commit and drafts the release with the ZIP.
+
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "release" to build the ZIP for the version in plugin/plugin.json
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.repository == 'fluxvita/saveslot-chatgpt-plugin' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm == 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: plugin-release
+    permissions:
+      contents: write # the tag and the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Refuse a version that already has a release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p 'require("./plugin/plugin.json").version')
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "::error::v$VERSION already has a release. Bump the version in plugin/plugin.json first."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - run: pnpm check
+      - run: pnpm zip:final
+
+      - name: Tag and draft the release with the ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "dist/saveslot-chatgpt-plugin-$VERSION.zip" \
+            --target "$GITHUB_SHA" --title "v$VERSION" --notes-file CHANGELOG.md --draft

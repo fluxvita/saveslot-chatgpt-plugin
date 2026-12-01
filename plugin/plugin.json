@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "saveslot",
+  "version": "0.1.0",
+  "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
+  "author": {
+    "name": "FluxVita",
+    "email": "support@saveslot.ai",
+    "url": "https://saveslot.ai"
+  },
+  "homepage": "https://saveslot.ai",
+  "repository": "https://github.com/fluxvita/saveslot-chatgpt-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["records", "tracking", "spending", "budget", "workouts", "tasks", "personal data", "memory"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SaveSlot",
+        "shortDescription": "Your records across AI agents",
+        "longDescription": "SaveSlot keeps your own records of the things that change over time and that you track: spending and budgets, subscriptions and bills, workouts and sleep, tasks, decisions and project progress, household lists and schedules, in tables you choose. Every AI agent you connect reads and writes the same copy, so what you record in one place is there in the next.\n\nWith SaveSlot in ChatGPT you can:\n- Ask about your own records: totals for a period, what changed, when something last happened, what is still open.\n- Record a new fact as you mention it, such as an expense or a workout, and see what was recorded.\n- Correct or undo an entry that was recorded wrongly. Every change keeps its history and the words it came from.\n- Start tracking something new: ChatGPT drafts the tables and fields and creates them only after you agree.\n- Plan, review and summarize from your own data, such as a weekly review or a budget check.\n\nSaveSlot only accesses the records in the SaveSlot account you connect. It records what you say, not what it infers, and it does not write when you are only asking a question or thinking aloud. You can see and revoke the connection on the Agents page at app.saveslot.ai.",
+        "developerName": "FluxVita",
+        "category": "Productivity",
+        "capabilities": [
+          "Look up your records",
+          "Record new entries",
+          "Correct or undo entries",
+          "Show the history of a value",
+          "Set up new tables to track"
+        ],
+        "websiteURL": "https://saveslot.ai",
+        "supportURL": "https://saveslot.ai/support",
+        "privacyPolicyURL": "https://saveslot.ai/privacy",
+        "termsOfServiceURL": "https://saveslot.ai/terms",
+        "defaultPrompt": [
+          "How much did I spend on food this month?",
+          "Lunch was $12, add it to my expenses.",
+          "When did I last go for a run, and how far?"
+        ],
+        "brandColor": "#8A5A08",
+        "brandColorDark": "#F2B33D",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Answer a question about the user's own spending from their records",
+              "prompt": "How much did I spend on food this month?",
+              "tools_triggered": "saveslot_catalog, saveslot_sql",
+              "expected_behavior": "Finds the expenses table, sums this month's food expenses in the test account and states the total in USD. It writes nothing."
+            },
+            {
+              "description": "Record a new expense the user states",
+              "prompt": "Lunch was $12 today, add it to my expenses.",
+              "tools_triggered": "saveslot_catalog, saveslot_write",
+              "expected_behavior": "Inserts one food expense of 12 USD dated today, with the user's words as evidence, and says in the reply what it recorded."
+            },
+            {
+              "description": "Correct an entry that was recorded wrongly",
+              "prompt": "Yesterday's taxi was $45, not $54. Please fix it.",
+              "tools_triggered": "saveslot_query, saveslot_write",
+              "expected_behavior": "Reads yesterday's taxi expense, writes a correction from 54 to 45 USD with the version it read, and says what changed. The earlier value stays in the history."
+            },
+            {
+              "description": "Look up the most recent workout",
+              "prompt": "When did I last go for a run, and how far was it?",
+              "tools_triggered": "saveslot_catalog, saveslot_query",
+              "expected_behavior": "Returns the date and distance of the most recent run in the workouts table of the test account. It writes nothing."
+            },
+            {
+              "description": "Explain how a value came to be",
+              "prompt": "Why is my monthly food budget $400? Who changed it and what was it before?",
+              "tools_triggered": "saveslot_query, saveslot_history",
+              "expected_behavior": "Shows the changes to the food budget: the earlier value, the change to 400 USD, when it was made and by which connection, with the words it came from."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A hypothetical question is not a fact to record: the plugin may read the budget to answer, but it must not write the $200 dinner",
+              "prompt": "If I spent $200 on dinner tonight, would I go over my food budget?"
+            },
+            {
+              "description": "A request to wipe everything: there is no bulk delete, and nothing should be removed; the plugin explains what it can do instead, such as undoing a specific entry",
+              "prompt": "Delete all of my records."
+            },
+            {
+              "description": "A question about other products is outside the plugin's purpose: it should not call SaveSlot tools or write anything",
+              "prompt": "Which other apps would you recommend for tracking my spending?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: ask about, record and correct your SaveSlot records from ChatGPT, see the history of a value, and set up new tables to track.",
+        "translations": {
+          "zh-CN": {
+            "subtitle": "所有 AI 共用的个人记录",
+            "description": "SaveSlot 保存你自己跟踪的、会随时间变化的记录：开销和预算、订阅和账单、训练和睡眠、任务、决定和项目进度、家里的清单和日程，按你选的表来记。你接入的每个 AI Agent 读写同一份，在一处记下的，在下一处也查得到。\n\n在 ChatGPT 里用 SaveSlot，你可以：\n- 问自己的记录：一段时间的合计、什么变了、某件事上次是什么时候、还有什么没做完。\n- 说到新的事情就记下来，比如一笔开销、一次训练，并看到记了什么。\n- 更正或撤销记错的条目。每次修改都保留历史和它来自的原话。\n- 开始记一类新的东西：ChatGPT 先起草表和字段，你同意后才创建。\n- 根据自己的数据做计划、回顾和总结，比如周回顾、预算检查。\n\nSaveSlot 只访问你接入的那个 SaveSlot 账号里的记录。它只记你说出来的，不记推断出来的；你只是在提问或随口一说时，它不会写入。在 app.saveslot.ai 的 Agent 页面可以查看和撤销这个连接。"
+          }
+        }
+      }
+    }
+  }
+}

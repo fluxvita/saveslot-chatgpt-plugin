@@ -1,0 +1,32 @@
+{
+  "name": "saveslot-chatgpt-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The SaveSlot plugin for ChatGPT: the package uploaded to the OpenAI plugin directory, and the checks that keep it within the directory's rules.",
+  "homepage": "https://github.com/fluxvita/saveslot-chatgpt-plugin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluxvita/saveslot-chatgpt-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fluxvita/saveslot-chatgpt-plugin/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "FluxVita",
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": { "node": ">=24.22.1" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "validate": "node scripts/validate.mjs",
+    "zip": "node scripts/build-zip.mjs",
+    "zip:final": "node scripts/build-zip.mjs --final",
+    "title": "node scripts/check-title.mjs",
+    "dco": "node scripts/check-dco.mjs",
+    "check": "pnpm test && pnpm validate && pnpm zip"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "yaml": "2.8.1"
+  }
+}

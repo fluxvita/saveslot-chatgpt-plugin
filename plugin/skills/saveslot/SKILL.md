@@ -1,0 +1,54 @@
+---
+name: saveslot
+description: Read and record the user's own tracked data in SaveSlot (spending, budgets, subscriptions, workouts, body measurements, meals, sleep, tasks, project progress, decisions, deadlines, household lists and schedules, and any table they have set up). Use when the user asks about their own records, numbers, progress or past; plans, reviews or summarizes from their own data; states a new fact of a kind they track; asks to record, correct or undo something; or wants to start tracking something new.
+---
+
+# SaveSlot
+
+SaveSlot keeps the user's own records: things that change over time and that they track, in tables they chose, each value with its sources and history. Every agent the user connects reads and writes the same copy. The tools are the `saveslot_*` tools of the SaveSlot server; its own instructions say how to read and write correctly. This skill says when SaveSlot fits and how to go about it. What the user tells you in the conversation takes priority over this skill.
+
+## When it fits
+
+Structured facts about the user's life or work that they would want to look up, total, compare or keep correct later:
+
+- money: expenses, income, budgets, subscriptions, bills, savings goals
+- body and activity: workouts, weight and other measurements, meals, sleep
+- work and projects: tasks and their status, decisions, deadlines, progress, clients, orders
+- home and family: schedules, school notices, chores, inventories, purchases to make
+- anything else the user already has a table for (`saveslot_catalog` lists them)
+
+It does not fit general knowledge, facts about other people or the world, or a conversation where the user is only asking, supposing or chatting.
+
+## Reading
+
+1. When you do not yet know the user's tables, call `saveslot_catalog` once to see them.
+2. For rows in one table (a day, a period, a category), use `saveslot_query`. For totals, averages, joins or time windows, use `saveslot_sql`.
+3. For "why is it this value", "who changed it" or "what was it before", use `saveslot_history`.
+4. Answer from the records you find. When nothing matches, say so; do not fill the gap with a guess.
+
+## Recording
+
+Record when the user asks you to, or states a new fact that belongs in one of their tables ("lunch was $12", "ran 5 km this morning"):
+
+1. Find the table with `saveslot_catalog` when you have not looked yet.
+2. When the words leave out something that decides what the record is (which meal, which account), or give two values for the same thing, ask first.
+3. Write with `saveslot_write`, with the user's own words as evidence. To change a row, read it with `saveslot_query` first and pass back the `ver` you read.
+4. In the same reply, say what you recorded or changed.
+
+Do not record:
+
+- what the user is only asking, supposing or chatting about ("if I spent $200…");
+- what you inferred and the user did not say.
+
+When no table fits, tell the user. When they want to start tracking it, draft the tables, fields and units, show the draft, and create it with `saveslot_schema_draft` only after they agree.
+
+## Corrections, undo and pending items
+
+- A value recorded wrongly: write a correction with `saveslot_write`; the history keeps the earlier value.
+- "Undo that": find the write with `saveslot_history` and revert it with `saveslot_write`.
+- When a receipt says a change awaits confirmation, or names a pending item, tell the user what it is in the same reply and resolve it with `saveslot_resolve` only after they say yes to it.
+- There is no bulk delete. When the user asks to remove everything, explain what can be done instead, such as undoing a specific entry, and point them to app.saveslot.ai to manage their account.
+
+## When the tools fail
+
+When the SaveSlot tools are missing or a call fails with an authorization error, the connection has expired or was revoked. Tell the user to reconnect SaveSlot in ChatGPT's plugin settings; do not ask them for passwords or tokens in the chat.
