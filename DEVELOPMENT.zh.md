@@ -13,6 +13,7 @@
 | `plugin/mcp.json` | 唯一的远程 MCP 服务及其 OAuth 设置（`extensions["com.openai"].auth`，客户端用 CIMD 注册）。 |
 | `plugin/skills/saveslot/SKILL.md` | 技能。公开提交至少要有一个。 |
 | `plugin/assets/` | `logo.png`（主图标）和 `icon.png`（输入框图标），512×512 PNG。 |
+| `.agents/plugins/marketplace.json` | 用来从本仓库测试插件的本地插件市场（不进 ZIP）。 |
 | `review/` | 在控制台填、不进包的材料：工具注解的理由、测试账号的数据、演示脚本、提交步骤。不放任何凭据。 |
 | `schemas/` | Agent Plugins 1.0.0 两份 schema 的副本，来自 agent-plugins.org，校验脚本使用。 |
 | `scripts/validate.mjs` | 按 schema 和 OpenAI 的提交规则检查插件目录。 |
@@ -47,6 +48,22 @@ pnpm zip:final    # 另加最终提交的规则（需要演示视频链接）
 ```
 
 CI 在每个拉取请求上检查：标题（`pnpm title "<标题>"`）、签名（`pnpm dco`）、密钥扫描和 `pnpm check`。
+
+## 个人测试
+
+先测服务，再测完整插件（官方的 [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt)）。用放了示例数据的 SaveSlot 账号，不要用自己的真实记录：测试用例会往里写。ChatGPT 里能不能加自定义 MCP 服务，取决于你的账号和工作区的套餐与策略。
+
+**1. 在 ChatGPT 里测 MCP 服务。** [chatgpt.com/plugins](https://chatgpt.com/plugins) → **+** → **Add custom MCP server** → 名称 `SaveSlot (dev)`，URL `https://api.saveslot.ai/mcp`，认证选 OAuth → **I understand and want to continue** → **Create as a plugin**。看一眼列出的工具，然后新开对话，输入 `@` 选这个插件，把 `plugin/plugin.json` 里的 8 条审核用例跑一遍。这一步测的是服务、登录和工具选择，测不到技能和上架信息。服务端改了之后，打开这个连接点 **Refresh**。
+
+**2. 用本仓库测完整插件。** `.agents/plugins/marketplace.json` 是一个本地插件市场 `saveslot-dev`，指向 `plugin/`。注册一次：
+
+```sh
+codex plugin marketplace add /absolute/path/to/saveslot-chatgpt-plugin
+```
+
+然后重启 ChatGPT 桌面版，打开插件目录，选 **SaveSlot (development)**，安装 **SaveSlot**，登录，在新对话里跑这些用例。看技能是不是在它描述的请求上起作用、在负向用例上不起作用。桌面版装的是一份副本：改了 `plugin/` 之后要重启才生效。不测了就卸载插件，再运行 `codex plugin marketplace remove saveslot-dev`。
+
+每一轮的提示词和结果都留下来，方便和以后的版本对比。
 
 ## 修改包
 
