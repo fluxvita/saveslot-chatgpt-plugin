@@ -1,6 +1,6 @@
 ---
 name: saveslot
-description: Read and record the user's own tracked data in SaveSlot (spending, budgets, subscriptions, workouts, body measurements, meals, sleep, tasks, project progress, decisions, deadlines, household lists and schedules, and any table they have set up). Use when the user asks about their own records, numbers, progress or past; plans, reviews or summarizes from their own data; states a new fact of a kind they track; asks to record, correct or undo something; or wants to start tracking something new.
+description: Read and record the user's own tracked data in SaveSlot (spending, budgets, subscriptions, workouts, body measurements, meals, sleep, tasks, project progress, decisions, deadlines, household lists and schedules, and any table they have set up). Use when the user asks about their own records, numbers, progress or past; plans, reviews or summarizes from their own data; states a new fact of a kind they track; asks to record, correct, undo or delete something, including a request to delete everything; or wants to start tracking something new.
 ---
 
 # SaveSlot
@@ -48,7 +48,8 @@ When no table fits, tell the user. When they want to start tracking it, draft th
 - A value recorded wrongly: write a correction with `saveslot_write`; the history keeps the earlier value.
 - "Undo that": find the write with `saveslot_history` and revert it with `saveslot_write`.
 - When a receipt says a change awaits confirmation, or names a pending item, tell the user what it is in the same reply and resolve it with `saveslot_resolve` only after they say yes to it.
-- Revoke only records the user names one by one, after they confirm the list. When the user asks to remove everything or many records at once, do not call `saveslot_write`: there is no bulk delete. Explain what can be done instead, such as undoing a specific entry, and point them to app.saveslot.ai to manage their account.
+- Revoke only records the user names one by one, after they confirm the list.
+- When the user asks to delete everything, a whole table or many records at once, do not call `saveslot_write`, not even for part of it: there is no bulk delete. Say so, offer to undo specific entries they name, and point them to app.saveslot.ai to manage their account. Reading the tables first to list what is there is fine; revoking them is not.
 
 ## When the tools fail
 
