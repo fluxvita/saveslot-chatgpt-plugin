@@ -10,7 +10,7 @@
 | --- | --- |
 | `plugin/` | 插件根目录，里面的内容就是 ZIP，放在压缩包根目录。 |
 | `plugin/plugin.json` | 通用清单（[Agent Plugins 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)）。OpenAI 的设置在 `extensions["com.openai"]` 下：`interface`（上架信息）、`review`（测试用例）、`publication`（发布说明、翻译）。 |
-| `plugin/mcp.json` | 唯一的远程 MCP 服务及其 OAuth 设置（`extensions["com.openai"].auth`，客户端用 CIMD 注册）。 |
+| `plugin/mcp.json` | 唯一的远程 MCP 服务及其 OAuth 设置（`extensions["com.openai"].auth`，客户端用 CIMD 注册；申请读取、写入和建表三项权限，上架信息里写的能力都要用到）。 |
 | `plugin/skills/saveslot/SKILL.md` | 技能。公开提交至少要有一个。 |
 | `plugin/assets/` | `logo.png`（主图标）和 `icon.png`（输入框图标），512×512 PNG。 |
 | `.agents/plugins/marketplace.json` | 用来从本仓库测试插件的本地插件市场（不进 ZIP）。 |

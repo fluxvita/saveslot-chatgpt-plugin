@@ -12,7 +12,8 @@
               "mode": "cimd"
             },
             "authorizationUrl": "https://api.saveslot.ai/oauth/authorize",
-            "tokenUrl": "https://api.saveslot.ai/oauth/token"
+            "tokenUrl": "https://api.saveslot.ai/oauth/token",
+            "defaultScopes": ["saveslot.read", "saveslot.write", "saveslot.schema"]
           }
         }
       }

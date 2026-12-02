@@ -10,7 +10,7 @@ How the package is laid out, the rules it follows, the checks a pull request mus
 | --- | --- |
 | `plugin/` | The plugin root. Its contents are the ZIP, at the archive root. |
 | `plugin/plugin.json` | The portable manifest ([Agent Plugins 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)). OpenAI settings are under `extensions["com.openai"]`: `interface` (the listing), `review` (test cases), `publication` (release notes, translations). |
-| `plugin/mcp.json` | The one remote MCP server and its OAuth settings (`extensions["com.openai"].auth`, client registration by CIMD). |
+| `plugin/mcp.json` | The one remote MCP server and its OAuth settings (`extensions["com.openai"].auth`, client registration by CIMD; it asks for read, write and schema scopes, which the listed capabilities need). |
 | `plugin/skills/saveslot/SKILL.md` | The skill. A public submission needs at least one. |
 | `plugin/assets/` | `logo.png` (primary icon) and `icon.png` (composer icon), 512×512 PNG. |
 | `.agents/plugins/marketplace.json` | A local marketplace for testing the plugin from this repository (not part of the ZIP). |
