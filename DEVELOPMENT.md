@@ -26,7 +26,7 @@ The sources are OpenAI's [plugin guidelines](https://developers.openai.com/plugi
 - Listing: display name and short description at most 30 characters and one line; long description at most 4,000; category from OpenAI's list; up to three starter prompts of at most 128 characters, unique, without @mentions; brand colors with at least 2:1 contrast.
 - Links: website, support, privacy policy and terms, all HTTPS. Each must open and name the same publisher.
 - Review: exactly five positive and three negative test cases; positive ones name the tools and the expected result. A demo recording URL before final submission. No credentials or reviewer instructions in the package.
-- MCP: one remote streamable-http server, no headers, OAuth without a client secret in the package.
+- MCP: one remote streamable-http server, no headers, OAuth with `authorizationUrl` and `tokenUrl` stated (the upload check asks for both, although discovery finds them) and without a client secret in the package.
 - Icons: square PNG or SVG, 48 to 4,096 pixels, at most 5 MiB, paths starting with `./`.
 - Skills: front matter with `name` and `description` (at most 1,024 characters), a non-empty body.
 
