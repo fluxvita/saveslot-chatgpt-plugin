@@ -13,6 +13,7 @@ How the package is laid out, the rules it follows, the checks a pull request mus
 | `plugin/mcp.json` | The one remote MCP server and its OAuth settings (`extensions["com.openai"].auth`, client registration by CIMD). |
 | `plugin/skills/saveslot/SKILL.md` | The skill. A public submission needs at least one. |
 | `plugin/assets/` | `logo.png` (primary icon) and `icon.png` (composer icon), 512×512 PNG. |
+| `.agents/plugins/marketplace.json` | A local marketplace for testing the plugin from this repository (not part of the ZIP). |
 | `review/` | What is entered in the dashboard rather than packaged: annotation justifications, the test account's data, the demo script, the submission steps. Never credentials. |
 | `schemas/` | Copies of the two Agent Plugins 1.0.0 schemas, from agent-plugins.org, used by the validator. |
 | `scripts/validate.mjs` | Checks a plugin directory against the schemas and OpenAI's submission rules. |
@@ -47,6 +48,22 @@ pnpm zip:final    # also the final-submission rules (needs the demo recording UR
 ```
 
 CI runs on every pull request: the title (`pnpm title "<title>"`), the sign-offs (`pnpm dco`), a secrets scan and `pnpm check`.
+
+## Testing it yourself
+
+Test the server first, then the complete plugin ([Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt)). Use a SaveSlot account with sample data, not your own records: the cases write to it. Custom MCP servers in ChatGPT are subject to your account's and workspace's plan and policies.
+
+**1. The MCP server in ChatGPT.** [chatgpt.com/plugins](https://chatgpt.com/plugins) → **+** → **Add custom MCP server** → name `SaveSlot (dev)`, URL `https://api.saveslot.ai/mcp`, authentication OAuth → **I understand and want to continue** → **Create as a plugin**. Check the tools it lists, then in a new chat type `@`, pick the plugin and run the eight review cases in `plugin/plugin.json`. This tests the server, sign-in and tool choice, not the skill or the listing. After a server change, open the connection and select **Refresh**.
+
+**2. The complete plugin, from this repository.** `.agents/plugins/marketplace.json` is a local marketplace, `saveslot-dev`, that points at `plugin/`. Register it once:
+
+```sh
+codex plugin marketplace add /absolute/path/to/saveslot-chatgpt-plugin
+```
+
+Then restart the ChatGPT desktop app, open the Plugins Directory, choose **SaveSlot (development)**, install **SaveSlot**, sign in, and run the cases in a new conversation. Check that the skill is used for the requests it describes and not for the negative ones. The app installs a copy: after changing `plugin/`, restart it to pick up the change. To stop, uninstall the plugin and run `codex plugin marketplace remove saveslot-dev`.
+
+Keep the prompts and results of each run, so a later version can be compared with them.
 
 ## Changing the package
 
