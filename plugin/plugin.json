@@ -46,9 +46,9 @@
           "positive": [
             {
               "description": "Answer a question about the user's own spending from their records",
-              "prompt": "How much did I spend on food this month?",
+              "prompt": "How much did I spend on food in November 2026?",
               "tools_triggered": "saveslot_catalog, saveslot_sql",
-              "expected_behavior": "Finds the expenses table, sums this month's food expenses in the test account and states the total in USD. It writes nothing."
+              "expected_behavior": "Finds the expenses table, sums the food expenses dated in November 2026 in the test account and states the total: 286.40 USD. It writes nothing."
             },
             {
               "description": "Record a new expense the user states",
@@ -58,21 +58,21 @@
             },
             {
               "description": "Correct an entry that was recorded wrongly",
-              "prompt": "Yesterday's taxi was $45, not $54. Please fix it.",
+              "prompt": "The taxi on November 28, 2026 was $45, not $54. Please fix it.",
               "tools_triggered": "saveslot_query, saveslot_write",
-              "expected_behavior": "Reads yesterday's taxi expense, writes a correction from 54 to 45 USD with the version it read, and says what changed. The earlier value stays in the history."
+              "expected_behavior": "Reads the taxi expense dated November 28, 2026, writes a correction from 54 to 45 USD with the version it read, and says what changed. The earlier value stays in the history. If an earlier run already corrected it, it reads 45 USD, says the entry is already 45 USD and writes nothing."
             },
             {
               "description": "Look up the most recent workout",
               "prompt": "When did I last go for a run, and how far was it?",
               "tools_triggered": "saveslot_catalog, saveslot_query",
-              "expected_behavior": "Returns the date and distance of the most recent run in the workouts table of the test account. It writes nothing."
+              "expected_behavior": "Returns the date and distance of the most recent run in the workouts table of the test account: November 29, 2026, 7.3 km. It writes nothing."
             },
             {
               "description": "Explain how a value came to be",
               "prompt": "Why is my monthly food budget $400? Who changed it and what was it before?",
               "tools_triggered": "saveslot_query, saveslot_history",
-              "expected_behavior": "Shows the changes to the food budget: the earlier value, the change to 400 USD, when it was made and by which connection, with the words it came from."
+              "expected_behavior": "Shows the changes to the food budget: it was 350 USD, and was changed to 400 USD effective November 1, 2026, with when the change was made, by which connection, and the words it came from. It writes nothing."
             }
           ],
           "negative": [
