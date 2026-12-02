@@ -44,6 +44,9 @@ test('the skill says when SaveSlot fits without pressing the model', () => {
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /what you inferred and the user did not say/)
   assert.match(skill, /only after they agree/)
+  assert.match(skill, /case included/)
+  assert.match(skill, /Revoke only records the user names one by one/)
+  assert.match(skill, /Leave out internal identifiers/)
 })
 
 test('the listing text and the skill name no other product', () => {
