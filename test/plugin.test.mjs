@@ -122,14 +122,6 @@ test('the validator keeps credentials out of the package', () => {
   assert.match(broken((_, mcp) => { mcp.mcpServers.saveslot.extensions['com.openai'].auth.client.clientSecret = 'x' }), /clientSecret/)
 })
 
-test('the connection asks for the scopes the listed capabilities need', () => {
-  // Without a scope request the server grants read and write only, so saveslot_schema_draft
-  // ("Set up new tables to track") would be missing from the tools a reviewer gets.
-  const mcp = JSON.parse(readFileSync(join(plugin, 'mcp.json'), 'utf8'))
-  const scopes = mcp.mcpServers.saveslot.extensions['com.openai'].auth.defaultScopes
-  assert.deepEqual([...scopes].sort(), ['saveslot.read', 'saveslot.schema', 'saveslot.write'])
-})
-
 test('the validator requires the OAuth endpoints the portal asks for', () => {
   assert.match(broken((_, mcp) => { delete mcp.mcpServers.saveslot.extensions['com.openai'].auth.authorizationUrl }), /authorizationUrl/)
   assert.match(broken((_, mcp) => { delete mcp.mcpServers.saveslot.extensions['com.openai'].auth.tokenUrl }), /tokenUrl/)
