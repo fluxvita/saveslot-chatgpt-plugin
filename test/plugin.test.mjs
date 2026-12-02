@@ -32,7 +32,11 @@ test('the review cases name only SaveSlot tools', () => {
 })
 
 test('the skill names only SaveSlot tools', () => {
-  for (const [tool] of skill.matchAll(/saveslot_[a-z_]+/g)) assert.ok(TOOLS.includes(tool), tool)
+  // saveslot_today() and saveslot_now() are SQL functions of saveslot_sql, not tools.
+  const sqlFunctions = ['saveslot_today', 'saveslot_now']
+  for (const [tool] of skill.matchAll(/saveslot_[a-z_]+/g)) {
+    if (!sqlFunctions.includes(tool)) assert.ok(TOOLS.includes(tool), tool)
+  }
 })
 
 test('the skill says when SaveSlot fits without pressing the model', () => {
@@ -47,6 +51,16 @@ test('the skill says when SaveSlot fits without pressing the model', () => {
   assert.match(skill, /case included/)
   assert.match(skill, /Revoke only records the user names one by one/)
   assert.match(skill, /Leave out internal identifiers/)
+})
+
+test('the skill keeps the rules the cross-platform runs showed are needed', () => {
+  // Each line answers a failure seen in a host: no offer to clear records one by one, no internal
+  // identifiers in replies, totals from SQL, dates from the server, the answer in the reply.
+  assert.match(skill, /Do not offer to revoke them one by one or in batches either/)
+  assert.match(skill, /record IDs such as `r_…`, write numbers such as `#12`, `ver`, `sv`/)
+  assert.match(skill, /report the number it returns rather than adding rows up yourself/)
+  assert.match(skill, /saveslot_today\(\)/)
+  assert.match(skill, /give the answer in your reply itself/)
 })
 
 test('the listing text and the skill name no other product', () => {
