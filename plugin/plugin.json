@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
   "author": {
-    "name": "FluxVita",
+    "name": "Fluxvita Corporation",
     "email": "support@saveslot.ai",
     "url": "https://saveslot.ai"
   },
@@ -18,7 +18,7 @@
         "displayName": "SaveSlot",
         "shortDescription": "Your records across AI agents",
         "longDescription": "SaveSlot keeps your own records of the things that change over time and that you track: spending and budgets, subscriptions and bills, workouts and sleep, tasks, decisions and project progress, household lists and schedules, in tables you choose. Every AI agent you connect reads and writes the same copy, so what you record in one place is there in the next.\n\nWith SaveSlot in ChatGPT you can:\n- Ask about your own records: totals for a period, what changed, when something last happened, what is still open.\n- Record a new fact as you mention it, such as an expense or a workout, and see what was recorded.\n- Correct or undo an entry that was recorded wrongly. Every change keeps its history and the words it came from.\n- Start tracking something new: ChatGPT drafts the tables and fields and creates them only after you agree.\n- Plan, review and summarize from your own data, such as a weekly review or a budget check.\n\nSaveSlot only accesses the records in the SaveSlot account you connect. It records what you say, not what it infers, and it does not write when you are only asking a question or thinking aloud. You can see and revoke the connection on the Agents page at app.saveslot.ai.",
-        "developerName": "FluxVita",
+        "developerName": "Fluxvita Corporation",
         "category": "Productivity",
         "capabilities": [
           "Look up your records",
