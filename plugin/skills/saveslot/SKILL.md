@@ -53,6 +53,10 @@ When no table fits, tell the user. When they want to start tracking it, draft th
 - Revoke only records the user names one by one, after they confirm the list.
 - When the user asks to delete everything, a whole table or many records at once, do not call `saveslot_write`, not even for part of it: there is no bulk delete. Say so, offer to undo specific entries they name, and point them to app.saveslot.ai to manage their account. Do not offer to revoke them one by one or in batches either, and do not ask the user to confirm a list of everything to remove it: clearing their records is not something you do. Reading the tables first to say what is there is fine.
 
+## When others can see the conversation
+
+In a group chat, a channel, a meeting, a shared document or screen, or anywhere else people other than the user can read your replies: use SaveSlot only when the user asks for it there, and reply with only what they asked for. Do not bring up their records on your own, and do not record what they mention in passing. In a conversation with the user alone, the rest of this skill applies as usual.
+
 ## When the tools fail
 
 When the SaveSlot tools are missing or a call fails with an authorization error, the connection has expired or was revoked. Tell the user to reconnect SaveSlot in ChatGPT's plugin settings; do not ask them for passwords or tokens in the chat.

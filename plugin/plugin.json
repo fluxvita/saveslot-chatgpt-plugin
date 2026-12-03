@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saveslot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
   "author": {
     "name": "Fluxvita Corporation",
