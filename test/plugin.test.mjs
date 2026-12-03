@@ -63,6 +63,10 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
   assert.match(skill, /give the answer in your reply itself/)
 })
 
+test('the skill stays out of shared conversations unless the user asks there', () => {
+  assert.match(skill, /use SaveSlot only when the user asks for it there/)
+})
+
 test('the listing text and the skill name no other product', () => {
   const listing = JSON.stringify(openai.interface) + skill
   for (const name of ['Claude', 'Gemini', 'Notion', 'Grok', 'Copilot']) {
