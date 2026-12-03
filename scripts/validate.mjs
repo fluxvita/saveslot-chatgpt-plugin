@@ -218,6 +218,13 @@ export function validate(dir, { final = false } = {}) {
           if (['dcr', 'cimd'].includes(auth.client?.mode) && 'clientId' in auth.client) {
             err('mcp_auth', `${serverName}: no clientId with client.mode ${auth.client.mode}`)
           }
+          // The upload check asks for both even when OAuth discovery supplies them.
+          if (auth.type !== 'none') {
+            for (const key of ['authorizationUrl', 'tokenUrl']) {
+              if (auth[key] === undefined) err('mcp_auth', `${serverName}: declare ${key} for OAuth (the portal asks for both authorizationUrl and tokenUrl)`)
+              else httpsUrl(auth[key], 'mcp_auth', `${serverName}.auth.${key}`, 2048, true)
+            }
+          }
         }
       }
     }

@@ -126,6 +126,11 @@ test('the validator keeps credentials out of the package', () => {
   assert.match(broken((_, mcp) => { mcp.mcpServers.saveslot.extensions['com.openai'].auth.client.clientSecret = 'x' }), /clientSecret/)
 })
 
+test('the validator requires the OAuth endpoints the portal asks for', () => {
+  assert.match(broken((_, mcp) => { delete mcp.mcpServers.saveslot.extensions['com.openai'].auth.authorizationUrl }), /authorizationUrl/)
+  assert.match(broken((_, mcp) => { delete mcp.mcpServers.saveslot.extensions['com.openai'].auth.tokenUrl }), /tokenUrl/)
+})
+
 test('the validator checks the icons', () => {
   assert.match(broken((m) => { ui(m).logo = 'assets/logo.png' }), /branding_asset_path_missing_root_prefix/)
   assert.match(broken((m) => { ui(m).logo = './assets/missing.png' }), /declared_asset_file_missing/)

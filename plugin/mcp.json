@@ -10,7 +10,9 @@
             "type": "oauth",
             "client": {
               "mode": "cimd"
-            }
+            },
+            "authorizationUrl": "https://api.saveslot.ai/oauth/authorize",
+            "tokenUrl": "https://api.saveslot.ai/oauth/token"
           }
         }
       }

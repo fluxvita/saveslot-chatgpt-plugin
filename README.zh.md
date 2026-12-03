@@ -38,4 +38,4 @@ SaveSlot 的 ChatGPT 插件：提交到 OpenAI 插件目录（ChatGPT 和 Codex 
 
 ## 许可证
 
-Apache-2.0。SaveSlot 名称和标志是 FluxVita 的商标，不在许可证范围内，见[商标政策](https://github.com/fluxvita/saveslot/blob/main/TRADEMARKS.zh-CN.md)。
+Apache-2.0。SaveSlot 名称和标志是 Fluxvita Corporation 的商标，不在许可证范围内，见[商标政策](https://github.com/fluxvita/saveslot/blob/main/TRADEMARKS.zh-CN.md)。
