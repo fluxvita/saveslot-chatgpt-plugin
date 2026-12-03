@@ -8,6 +8,8 @@ SaveSlot 的 ChatGPT 插件：提交到 OpenAI 插件目录（ChatGPT 和 Codex 
 
 - [`mcp.json`](plugin/mcp.json)：SaveSlot 的 MCP 服务 `https://api.saveslot.ai/mcp`，用 OAuth 登录。工具由 SaveSlot 服务端提供，本仓库不运行服务。
 - [`skills/saveslot/SKILL.md`](plugin/skills/saveslot/SKILL.md)：什么时候适合用 SaveSlot，怎么查、怎么记、怎么改。
+- [`skills/start-tracking/SKILL.md`](plugin/skills/start-tracking/SKILL.md)：经用户同意，开始记一类新的东西。
+- [`skills/progress-review/SKILL.md`](plugin/skills/progress-review/SKILL.md)：根据用户的记录做回顾、总结或计划。
 - [`plugin.json`](plugin/plugin.json)：上架信息（名称、介绍、图标、链接）、审核测试用例和发布说明。
 
 ## 使用

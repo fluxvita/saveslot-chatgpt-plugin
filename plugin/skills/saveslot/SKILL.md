@@ -29,6 +29,8 @@ It does not fit general knowledge, facts about other people or the world, or a c
 6. "Today", "this week" and "this month" are the user's dates, not a guess: in `saveslot_sql` write `saveslot_today()`; when you need the date itself and it is not in the conversation, read it with `SELECT saveslot_today()`.
 7. Answer from the records you find, and give the answer in your reply itself, not only in your reasoning. When a filter returns nothing, check the filter before telling the user there are no records; do not fill the gap with a guess.
 
+For a review, recap or plan built on the records (a weekly spending review, training progress), the `progress-review` skill has the steps.
+
 ## Recording
 
 Record when the user asks you to, or states a new fact that belongs in one of their tables ("lunch was $12", "ran 5 km this morning"):
@@ -43,7 +45,7 @@ Do not record:
 - what the user is only asking, supposing or chatting about ("if I spent $200…");
 - what you inferred and the user did not say.
 
-When no table fits, tell the user. When they want to start tracking it, draft the tables, fields and units, show the draft, and create it with `saveslot_schema_draft` only after they agree.
+When no table fits, tell the user. When they want to start tracking it, draft the tables, fields and units, show the draft, and create it with `saveslot_schema_draft` only after they agree. The `start-tracking` skill has the steps.
 
 ## Corrections, undo and pending items
 

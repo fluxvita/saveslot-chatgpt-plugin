@@ -8,6 +8,8 @@ The plugin has three parts, all in [`plugin/`](plugin):
 
 - [`mcp.json`](plugin/mcp.json): the SaveSlot MCP server, `https://api.saveslot.ai/mcp`, with OAuth sign-in. The tools themselves are served by SaveSlot; this repository does not run a server.
 - [`skills/saveslot/SKILL.md`](plugin/skills/saveslot/SKILL.md): when SaveSlot fits and how to read, record and correct with it.
+- [`skills/start-tracking/SKILL.md`](plugin/skills/start-tracking/SKILL.md): set up a new kind of record, with the user's agreement.
+- [`skills/progress-review/SKILL.md`](plugin/skills/progress-review/SKILL.md): a review, recap or plan built on the user's records.
 - [`plugin.json`](plugin/plugin.json): the listing (name, descriptions, icons, links), the review test cases and the release notes.
 
 ## Use it
