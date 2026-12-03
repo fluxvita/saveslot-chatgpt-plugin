@@ -40,4 +40,4 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for the layout, the checks and how a releas
 
 ## License
 
-Apache-2.0. The SaveSlot name and logo are trademarks of Fluxvita Corporation and are not covered by the license; see the [trademark policy](https://github.com/fluxvita/saveslot/blob/main/TRADEMARKS.md).
+Apache-2.0. The SaveSlot name and logo are trademarks of FluxVita Corporation and are not covered by the license; see the [trademark policy](https://github.com/fluxvita/saveslot/blob/main/TRADEMARKS.md).

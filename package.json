@@ -12,7 +12,7 @@
     "url": "https://github.com/fluxvita/saveslot-chatgpt-plugin/issues"
   },
   "license": "Apache-2.0",
-  "author": "Fluxvita Corporation",
+  "author": "FluxVita Corporation",
   "type": "module",
   "packageManager": "pnpm@12.14.0",
   "engines": {
