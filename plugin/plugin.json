@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saveslot",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
   "author": {
     "name": "Fluxvita Corporation",
@@ -11,7 +11,16 @@
   "homepage": "https://saveslot.ai",
   "repository": "https://github.com/fluxvita/saveslot-chatgpt-plugin",
   "license": "Apache-2.0",
-  "keywords": ["records", "tracking", "spending", "budget", "workouts", "tasks", "personal data", "memory"],
+  "keywords": [
+    "records",
+    "tracking",
+    "spending",
+    "budget",
+    "workouts",
+    "tasks",
+    "personal data",
+    "memory"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -25,7 +34,8 @@
           "Record new entries",
           "Correct or undo entries",
           "Show the history of a value",
-          "Set up new tables to track"
+          "Set up new tables to track",
+          "Review progress against your budgets and goals"
         ],
         "websiteURL": "https://saveslot.ai",
         "supportURL": "https://saveslot.ai/support",
@@ -94,7 +104,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Initial release: ask about, record and correct your SaveSlot records from ChatGPT, see the history of a value, and set up new tables to track.",
+        "release_notes": "Initial release: ask about, record and correct your SaveSlot records from ChatGPT, see the history of a value, set up new tables to track, and get reviews and plans built on your own records.",
         "translations": {
           "zh-CN": {
             "subtitle": "所有 AI 共用的个人记录",

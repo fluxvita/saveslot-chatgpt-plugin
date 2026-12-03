@@ -2,7 +2,7 @@
 // SaveSlot server has, and the skill keeps to the plugin's trigger rules.
 
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -12,6 +12,8 @@ const plugin = new URL('../plugin/', import.meta.url).pathname
 const manifest = JSON.parse(readFileSync(join(plugin, 'plugin.json'), 'utf8'))
 const openai = manifest.extensions['com.openai']
 const skill = readFileSync(join(plugin, 'skills/saveslot/SKILL.md'), 'utf8')
+const SKILLS = ['saveslot', 'start-tracking', 'progress-review']
+const skills = SKILLS.map((name) => [name, readFileSync(join(plugin, `skills/${name}/SKILL.md`), 'utf8')])
 
 // The tools the SaveSlot MCP server exposes (fluxvita/saveslot, packages/server/src/mcp/tools.ts).
 const TOOLS = [
@@ -31,19 +33,35 @@ test('the review cases name only SaveSlot tools', () => {
   }
 })
 
-test('the skill names only SaveSlot tools', () => {
+test('every skill names only SaveSlot tools', () => {
   // saveslot_today() and saveslot_now() are SQL functions of saveslot_sql, not tools.
   const sqlFunctions = ['saveslot_today', 'saveslot_now']
-  for (const [tool] of skill.matchAll(/saveslot_[a-z_]+/g)) {
-    if (!sqlFunctions.includes(tool)) assert.ok(TOOLS.includes(tool), tool)
+  for (const [name, text] of skills) {
+    for (const [tool] of text.matchAll(/saveslot_[a-z_]+/g)) {
+      if (!sqlFunctions.includes(tool)) assert.ok(TOOLS.includes(tool), `${name}: ${tool}`)
+    }
   }
+})
+
+test('the package ships exactly the skills the saveslot skill points to', () => {
+  const dirs = readdirSync(join(plugin, 'skills')).sort()
+  assert.deepEqual(dirs, [...SKILLS].sort())
+  for (const name of SKILLS.filter((n) => n !== 'saveslot')) assert.ok(skill.includes('`' + name + '` skill'), name)
+})
+
+test('the other skills keep to the trigger and agreement rules', () => {
+  const [, start] = skills.find(([n]) => n === 'start-tracking')
+  const [, review] = skills.find(([n]) => n === 'progress-review')
+  assert.match(start, /only after the user agrees/)
+  assert.match(review, /It only reads: nothing is recorded or changed/)
+  assert.match(review, /A gap is not a zero/)
 })
 
 test('the skill says when SaveSlot fits without pressing the model', () => {
   // It describes when to use SaveSlot; it does not push the model to call it ("always", "must",
   // "prefer", "before you answer"), and it does not record guesses or hypotheticals.
   for (const word of ['always', 'must', 'prefer', 'before you answer']) {
-    assert.doesNotMatch(skill, new RegExp(`\\b${word}\\b`, 'i'), `the skill says "${word}"`)
+    for (const [name, text] of skills) assert.doesNotMatch(text, new RegExp(`\\b${word}\\b`, 'i'), `${name} says "${word}"`)
   }
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /what you inferred and the user did not say/)
@@ -68,7 +86,7 @@ test('the skill stays out of shared conversations unless the user asks there', (
 })
 
 test('the listing text and the skill name no other product', () => {
-  const listing = JSON.stringify(openai.interface) + skill
+  const listing = JSON.stringify(openai.interface) + skills.map(([, text]) => text).join('\n')
   for (const name of ['Claude', 'Gemini', 'Notion', 'Grok', 'Copilot']) {
     assert.doesNotMatch(listing, new RegExp(`\\b${name}\\b`), name)
   }
