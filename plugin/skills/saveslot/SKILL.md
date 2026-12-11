@@ -45,7 +45,7 @@ Do not record:
 - what the user is only asking, supposing or chatting about ("if I spent $200…");
 - what you inferred and the user did not say.
 
-When no table fits, tell the user. When they want to start tracking it, follow the `start-tracking` skill: when they already said what to track and gave a first item, it creates a small table and records the item in one turn; otherwise it asks what they want to start with.
+When no table fits, tell the user. When they want to start tracking it, follow the `start-tracking` skill: when they already said what to track and gave a first item, it proposes a small table in one line and, once they say yes, creates it and records the item; otherwise it asks what they want to start with.
 
 ## Corrections, undo and pending items
 

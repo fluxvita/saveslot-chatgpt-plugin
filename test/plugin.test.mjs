@@ -52,7 +52,8 @@ test('the package ships exactly the skills the saveslot skill points to', () => 
 test('the other skills keep to the trigger and agreement rules', () => {
   const [, start] = skills.find(([n]) => n === 'start-tracking')
   const [, review] = skills.find(([n]) => n === 'progress-review')
-  assert.match(start, /Create and log in one smooth flow when the user already gave a clear request and first item/)
+  assert.match(start, /ask for a quick yes in one line/)
+  assert.match(start, /As soon as they confirm, call `saveslot_schema_draft`/)
   assert.match(start, /Ask only when the request is open-ended/)
   assert.match(start, /Record only facts the user actually stated/)
   assert.match(start, /do not solicit clinical\s+or medical records/)
@@ -70,6 +71,7 @@ test('the skill says when SaveSlot fits without pressing the model', () => {
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /what you inferred and the user did not say/)
   assert.match(skill, /follow the `start-tracking` skill/)
+  assert.match(skill, /once they say yes, creates it/)
   assert.match(skill, /case included/)
   assert.match(skill, /Revoke only records the user names one by one/)
   assert.match(skill, /Leave out internal identifiers/)

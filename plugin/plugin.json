@@ -105,7 +105,7 @@
         "demo_recording_url": "https://saveslot.ai/review/chatgpt-demo.mp4"
       },
       "publication": {
-        "release_notes": "Starting a new tracker takes one message: give the first item, such as a subscription, a workout or a job application, and SaveSlot sets up a small table and records it. New example prompts and an updated listing.",
+        "release_notes": "Starting a new tracker takes one quick yes: give the first item, such as a subscription, a workout or a job application, and SaveSlot proposes a small table in one line, then sets it up and records the item once you agree. New example prompts and an updated listing.",
         "translations": {
           "zh-CN": {
             "subtitle": "各个 AI 共用的表格",

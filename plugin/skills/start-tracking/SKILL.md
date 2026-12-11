@@ -41,12 +41,8 @@ internal terms (table names, column types, schema syntax, storage keys) unless t
      whether the next move is on the user or the contact).
    - *Projects & work*: `decisions` (what was decided, why, status) and `handoffs`.
    - *Anything else*: one minimal table with only the fields needed for what they mentioned.
-3. **Create and log in one smooth flow when the user already gave a clear request and first item.**
-   For example: *"Track my subscriptions: $20/mo AI plan, renews on the 20th"*, *"Start a workout
-   log: ran a 5K in 28 minutes today"*, or *"Start a job tracker: applied for a Product role
-   today."* Create the Slot with `saveslot_schema_draft` (using the user's time zone when known;
-   ask their city only if needed and unknown), then immediately write their first entry with
-   `saveslot_write`. Let the host handle its own confirmation prompt when required.
+3. **Confirm in one short sentence before creating, then create and log together.**
+   When the user already gave a clear request and first item (for example, *"Track my subscriptions: $20/mo AI plan, renews on the 20th"*), propose the minimal table and ask for a quick yes in one line—for example: *"Create a subscriptions table (name, amount, renewal date) and save this entry?"* (asking their city/time zone only if needed and unknown). As soon as they confirm, call `saveslot_schema_draft` and immediately log their first entry with `saveslot_write`.
 4. **Ask only when the request is open-ended.** If the user has an empty SaveSlot and only says
    *"Hi"* or *"Where do I start?"*, reply in 1–2 friendly sentences offering 3–4 concrete starter
    ideas (subscriptions & renewals, workouts & meals, job applications, or client follow-ups)
