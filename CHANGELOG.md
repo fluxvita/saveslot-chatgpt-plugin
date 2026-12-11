@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- `start-tracking` starts a tracker in one turn when the user already gave what to track and a first item ("Track my subscriptions: $20/mo AI plan, renews on the 20th."): it sets up one or two small tables, records the item and replies in one or two lines with the link. It still asks first when the request is open, such as "Where do I start?". It no longer names medical records among its examples. The `saveslot` skill points to it for the same case.
+- Listing: a new short description, long description and three example prompts that each start a tracker from an empty SaveSlot.
+
 ## 0.3.0
 
 - Two more skills. `start-tracking` sets up a new kind of record: it looks for a table that already fits, drafts the smallest slot that holds what the user described, creates it only after they agree, and records the entries they already gave. `progress-review` builds a review, recap or plan on the user's records: totals from SQL for the period and the one before, against their budgets or targets, what the records do not cover, and one to three suggestions tied to the numbers. It only reads. The `saveslot` skill points to both.

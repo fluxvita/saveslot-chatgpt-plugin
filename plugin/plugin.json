@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saveslot",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
   "author": {
     "name": "FluxVita Corporation",
@@ -25,8 +25,8 @@
     "com.openai": {
       "interface": {
         "displayName": "SaveSlot",
-        "shortDescription": "Your records across AI agents",
-        "longDescription": "SaveSlot keeps your own records of the things that change over time and that you track: spending and budgets, subscriptions and bills, workouts and sleep, tasks, decisions and project progress, household lists and schedules, in tables you choose. Every AI agent you connect reads and writes the same copy, so what you record in one place is there in the next.\n\nWith SaveSlot in ChatGPT you can:\n- Ask about your own records: totals for a period, what changed, when something last happened, what is still open.\n- Record a new fact as you mention it, such as an expense or a workout, and see what was recorded.\n- Correct or undo an entry that was recorded wrongly. Every change keeps its history and the words it came from.\n- Start tracking something new: ChatGPT drafts the tables and fields and creates them only after you agree.\n- Plan, review and summarize from your own data, such as a weekly review or a budget check.\n\nSaveSlot only accesses the records in the SaveSlot account you connect. It records what you say, not what it infers, and it does not write when you are only asking a question or thinking aloud. You can see and revoke the connection on the Agents page at app.saveslot.ai.",
+        "shortDescription": "Shared tables for your AI",
+        "longDescription": "SaveSlot is a structured personal workspace that stays in sync across the AI agents you connect. Instead of scattering important details across disconnected chats, keep evolving records in clean tables—whether you are tracking subscriptions and bills, client follow-ups, project decisions, job applications, research notes, or workouts and sleep.\n\nStart fast with built-in Skills or shape your own tables:\n- Subscriptions & bills: track renewals, cancel-by deadlines, and confirmed cancellations.\n- Solo business & contacts: record client calls, commitments, deals, and next follow-ups.\n- Projects & work: keep architecture decisions, open tasks, and session handoffs across coding sessions.\n- Job search & research: save job requirements, interview rounds, sources, and key findings.\n- Fitness & daily habits: log workouts, meals, and sleep alongside your own goals.\n\nBuilt for accuracy and human control:\n- Sources and full history: every record tracks where it came from and preserves prior versions, so mistakes can be corrected or restored without losing the trail.\n- Conflict checks: when two updates disagree, SaveSlot flags the conflict for you to resolve instead of silently overwriting your data.\n- Read-only web and mobile console: inspect your tables, version history, sources, and pending approvals at app.saveslot.ai, while letting your AI handle writing and updates.\n- Scoped permissions: choose read, write, or schema access when you connect, and review or revoke access anytime on the Agents page.\n\nSign in with your SaveSlot account when connecting. Data recorded through connected agents is not used to train models.",
         "developerName": "FluxVita Corporation",
         "category": "Productivity",
         "capabilities": [
@@ -42,9 +42,9 @@
         "privacyPolicyURL": "https://saveslot.ai/privacy",
         "termsOfServiceURL": "https://saveslot.ai/terms",
         "defaultPrompt": [
-          "How much did I spend on food this month?",
-          "Lunch was $12, add it to my expenses.",
-          "When did I last go for a run, and how far?"
+          "Track my subscriptions: $20/mo AI plan, renews on the 20th.",
+          "Start a workout log: ran a 5K in 28 minutes today.",
+          "Start a job tracker: applied for a Product role today."
         ],
         "brandColor": "#8A5A08",
         "brandColorDark": "#F2B33D",
@@ -101,14 +101,15 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "This plugin does not sell products or process payments."
+        "commerce_description": "This plugin does not sell products or process payments.",
+        "demo_recording_url": "https://saveslot.ai/review/chatgpt-demo.mp4"
       },
       "publication": {
-        "release_notes": "Initial release: ask about, record and correct your SaveSlot records from ChatGPT, see the history of a value, set up new tables to track, and get reviews and plans built on your own records.",
+        "release_notes": "Starting a new tracker takes one message: give the first item, such as a subscription, a workout or a job application, and SaveSlot sets up a small table and records it. New example prompts and an updated listing.",
         "translations": {
           "zh-CN": {
-            "subtitle": "所有 AI 共用的个人记录",
-            "description": "SaveSlot 保存你自己跟踪的、会随时间变化的记录：开销和预算、订阅和账单、训练和睡眠、任务、决定和项目进度、家里的清单和日程，按你选的表来记。你接入的每个 AI Agent 读写同一份，在一处记下的，在下一处也查得到。\n\n在 ChatGPT 里用 SaveSlot，你可以：\n- 问自己的记录：一段时间的合计、什么变了、某件事上次是什么时候、还有什么没做完。\n- 说到新的事情就记下来，比如一笔开销、一次训练，并看到记了什么。\n- 更正或撤销记错的条目。每次修改都保留历史和它来自的原话。\n- 开始记一类新的东西：ChatGPT 先起草表和字段，你同意后才创建。\n- 根据自己的数据做计划、回顾和总结，比如周回顾、预算检查。\n\nSaveSlot 只访问你接入的那个 SaveSlot 账号里的记录。它只记你说出来的，不记推断出来的；你只是在提问或随口一说时，它不会写入。在 app.saveslot.ai 的 Agent 页面可以查看和撤销这个连接。"
+            "subtitle": "各个 AI 共用的表格",
+            "description": "SaveSlot 是一个结构化的个人工作区，在你接入的各个 AI Agent 之间保持同步。重要的细节不再散落在互不相通的对话里，而是记在清楚的表格中，随时间更新：无论你跟踪的是订阅和账单、客户跟进、项目决定、求职申请、研究笔记，还是训练和睡眠。\n\n用内置的技能快速开始，或者按自己的需要设计表格：\n- 订阅和账单：跟踪续费日、取消截止日和已确认的取消。\n- 个人生意和联系人：记下客户通话、承诺、成交和下一次跟进。\n- 项目和工作：在多次编码会话之间保留架构决定、未完成的任务和交接。\n- 求职和研究：保存职位要求、面试轮次、资料来源和关键发现。\n- 健身和日常习惯：围绕自己的目标记录训练、饮食和睡眠。\n\n为准确和由你掌控而设计：\n- 来源和完整历史：每条记录都留着它从哪里来，并保留之前的版本，记错了可以更正或恢复，来龙去脉不会丢。\n- 冲突检查：两次更新说法不一致时，SaveSlot 会标出冲突交给你决定，不会悄悄覆盖你的数据。\n- 只读的网页和手机工作台：在 app.saveslot.ai 查看你的表格、版本历史、来源和待确认的事项，写入和更新交给你的 AI。\n- 限定权限：接入时选择读、写或建表权限，随时可以在 Agent 页面查看或撤销。\n\n接入时用你的 SaveSlot 账号登录。通过接入的 Agent 记下的数据不会用来训练模型。"
           }
         }
       }

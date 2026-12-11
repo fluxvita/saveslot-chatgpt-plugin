@@ -45,7 +45,7 @@ Do not record:
 - what the user is only asking, supposing or chatting about ("if I spent $200…");
 - what you inferred and the user did not say.
 
-When no table fits, tell the user. When they want to start tracking it, draft the tables, fields and units, show the draft, and create it with `saveslot_schema_draft` only after they agree. The `start-tracking` skill has the steps.
+When no table fits, tell the user. When they want to start tracking it, follow the `start-tracking` skill: when they already said what to track and gave a first item, it creates a small table and records the item in one turn; otherwise it asks what they want to start with.
 
 ## Corrections, undo and pending items
 
