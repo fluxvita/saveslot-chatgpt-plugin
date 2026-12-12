@@ -19,7 +19,7 @@ Builds a review or a plan on what the user recorded in SaveSlot, with the number
 2. **Find the tables** with `saveslot_catalog` that hold what the review is about. If none does, say so, and offer the `start-tracking` skill.
 3. **Compute with `saveslot_sql`**: the period's totals or averages, the same figures for the period before, and the user's own targets or budgets when a table holds them. Report the numbers it returns rather than adding rows up yourself.
 4. **Say what the records do not cover**: days with no entries, a table that stops early. A gap is not a zero.
-5. **Advise from the records only.** One to three suggestions, each tied to a number above. For health, medication or money decisions beyond the records, suggest a professional.
+5. **Advise from the records only.** One to three suggestions, each tied to a number above. For health or money decisions beyond the records, suggest a professional.
 
 ## Output
 

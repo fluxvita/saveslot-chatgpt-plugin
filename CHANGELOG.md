@@ -2,7 +2,7 @@
 
 ## 0.3.1
 
-- `start-tracking` gets to the first entry with one quick yes when the user already gave what to track and a first item ("Track my subscriptions: $20/mo AI plan, renews on the 20th."): it proposes one small table in one line, and once they agree creates it, records the item and replies in one or two lines with the link. It still asks what to start with when the request is open, such as "Where do I start?". It no longer names medical records among its examples. The `saveslot` skill points to it for the same case.
+- `start-tracking` gets to the first entry with one quick yes when the user already gave what to track and a first item ("Track my subscriptions: $20/mo AI plan, renews on the 20th."): it proposes one small table in one line, and once they agree creates it, records the item and replies in one or two lines with the link. It still asks what to start with when the request is open, such as "Where do I start?". It no longer names medical records among its examples, and `progress-review` no longer mentions medication. The `saveslot` skill points to it for the same case.
 - Listing: a new short description, long description and three example prompts that each start a tracker from an empty SaveSlot.
 
 ## 0.3.0

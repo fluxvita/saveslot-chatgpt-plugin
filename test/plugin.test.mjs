@@ -43,6 +43,11 @@ test('every skill names only SaveSlot tools', () => {
   }
 })
 
+test('package.json carries the same version as the plugin manifest', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(pkg.version, manifest.version, 'bump package.json and plugin/plugin.json together')
+})
+
 test('the package ships exactly the skills the saveslot skill points to', () => {
   const dirs = readdirSync(join(plugin, 'skills')).sort()
   assert.deepEqual(dirs, [...SKILLS].sort())
@@ -57,9 +62,9 @@ test('the other skills keep to the trigger and agreement rules', () => {
   assert.match(start, /Ask only when the request is open-ended/)
   assert.match(start, /Record only facts the user actually stated/)
   assert.match(start, /do not solicit clinical\s+or medical records/)
-  assert.doesNotMatch(start, /medication|blood pressure/i)
   assert.match(review, /It only reads: nothing is recorded or changed/)
   assert.match(review, /A gap is not a zero/)
+  for (const [name, text] of skills) assert.doesNotMatch(text, /medication|blood pressure/i, name)
 })
 
 test('the skill says when SaveSlot fits without pressing the model', () => {
