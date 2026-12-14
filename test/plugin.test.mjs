@@ -43,6 +43,11 @@ test('every skill names only SaveSlot tools', () => {
   }
 })
 
+test('package.json carries the same version as the plugin manifest', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(pkg.version, manifest.version, 'bump package.json and plugin/plugin.json together')
+})
+
 test('the package ships exactly the skills the saveslot skill points to', () => {
   const dirs = readdirSync(join(plugin, 'skills')).sort()
   assert.deepEqual(dirs, [...SKILLS].sort())
@@ -52,9 +57,14 @@ test('the package ships exactly the skills the saveslot skill points to', () => 
 test('the other skills keep to the trigger and agreement rules', () => {
   const [, start] = skills.find(([n]) => n === 'start-tracking')
   const [, review] = skills.find(([n]) => n === 'progress-review')
-  assert.match(start, /only after the user agrees/)
+  assert.match(start, /ask for a quick yes in one line/)
+  assert.match(start, /As soon as they confirm, call `saveslot_schema_draft`/)
+  assert.match(start, /Ask only when the request is open-ended/)
+  assert.match(start, /Record only facts the user actually stated/)
+  assert.match(start, /do not solicit clinical\s+or medical records/)
   assert.match(review, /It only reads: nothing is recorded or changed/)
   assert.match(review, /A gap is not a zero/)
+  for (const [name, text] of skills) assert.doesNotMatch(text, /medication|blood pressure/i, name)
 })
 
 test('the skill says when SaveSlot fits without pressing the model', () => {
@@ -65,7 +75,8 @@ test('the skill says when SaveSlot fits without pressing the model', () => {
   }
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /what you inferred and the user did not say/)
-  assert.match(skill, /only after they agree/)
+  assert.match(skill, /follow the `start-tracking` skill/)
+  assert.match(skill, /once they say yes, creates it/)
   assert.match(skill, /case included/)
   assert.match(skill, /Revoke only records the user names one by one/)
   assert.match(skill, /Leave out internal identifiers/)

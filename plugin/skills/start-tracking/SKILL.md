@@ -1,40 +1,76 @@
 ---
 name: start-tracking
-description: Start keeping a new kind of record in the user's SaveSlot, such as expenses, workouts, weight, medication, reading, job applications or a project's tasks. Use when the user wants to start tracking, logging or keeping a record of something that none of their SaveSlot tables holds yet, asks whether SaveSlot can keep such a record, or their SaveSlot is empty and they ask how to begin.
+description: >-
+  Starts a new structured tracker in SaveSlot for subscriptions, workouts, meals, sleep, job
+  applications, client follow-ups, projects, or any ongoing record. Use when the user asks to
+  start tracking something new, logs a first item with no matching table yet, or has an empty
+  SaveSlot.
+license: Apache-2.0
 ---
 
 # Start tracking something new
 
-Sets up a place in SaveSlot for a new kind of record, with the user's agreement, so every agent they use can record and answer from it.
+Sets up a clean, lightweight place in SaveSlot for a new kind of record so every AI agent the
+user connects can read, update and review the same copy.
 
 ## Tools
 
-- `saveslot_catalog`: the slots and tables the user already has.
-- `saveslot_schema_draft`: create the new slot once the user agrees.
-- `saveslot_write`: record the first entries the user gave, after the slot exists.
+- `saveslot_catalog`: inspect existing Slots and tables before creating anything new.
+- `saveslot_schema_draft`: create the new Slot and starter table(s).
+- `saveslot_write`: log the first entry (or entries) the user already provided.
+
+## How it should feel
+
+Make the first turn feel effortless and immediate—like a sharp assistant getting organized for
+them, never like a database wizard. Speak everyday words in the user's language; leave out
+internal terms (table names, column types, schema syntax, storage keys) unless the user asks.
 
 ## Steps
 
-1. **Look first.** Read the user's slots with `saveslot_catalog`. If an existing table already fits, say which one, and record there; nothing new is needed.
-2. **Draft it small.** Propose one slot with the fewest tables that hold what the user described: for each table, its fields, each field's type and unit (kg, minutes, the currency they used), and which fields every record needs. Name things in the user's words. Ask only about what changes the shape, such as one currency or several, or sets and reps as well as weight.
-3. **Show it in plain words**, a short list of tables and fields, and ask whether to create it.
-4. **Create it only after the user agrees**, with `saveslot_schema_draft`. Change the draft as they ask and show it again before creating.
-5. **Record what they already said.** If the user gave entries while asking ("I spent 38 on lunch, start tracking my food spending"), record them once the slot exists, and say in one line what you recorded.
+1. **Check existing Slots first.** Call `saveslot_catalog`. If an existing table already fits what
+   the user described, record there directly instead of creating a duplicate Slot.
+2. **Start lean—1 to 2 tables max on day one.** Match recognized everyday workflows cleanly:
+   - *Subscriptions & renewals*: one table for plans/bills (`name`, `amount`, `currency`,
+     `frequency`, `next_payment`, `act_by`, `status`, `notes`) plus a deterministic monthly-burn
+     summary if helpful.
+   - *Workouts, meals & sleep*: one goal-shaped log table (`date`, activity/meal in the user's own
+     words, key numbers, `basis` for estimates vs stated values).
+   - *Job search*: one `job_applications` table (`company`, `role`, `status`, `date_applied`,
+     `salary_range`, `next_step`, `jd_snapshot`).
+   - *Clients & follow-ups*: `contacts` (with `company` inline) and `interactions` (tagging
+     whether the next move is on the user or the contact).
+   - *Projects & work*: `decisions` (what was decided, why, status) and `handoffs`.
+   - *Anything else*: one minimal table with only the fields needed for what they mentioned.
+3. **Confirm in one short sentence before creating, then create and log together.**
+   When the user already gave a clear request and first item (for example, *"Track my subscriptions: $20/mo AI plan, renews on the 20th"*), propose the minimal table and ask for a quick yes in one line—for example: *"Create a subscriptions table (name, amount, renewal date) and save this entry?"* (asking their city/time zone only if needed and unknown). As soon as they confirm, call `saveslot_schema_draft` and immediately log their first entry with `saveslot_write`.
+4. **Ask only when the request is open-ended.** If the user has an empty SaveSlot and only says
+   *"Hi"* or *"Where do I start?"*, reply in 1–2 friendly sentences offering 3–4 concrete starter
+   ideas (subscriptions & renewals, workouts & meals, job applications, or client follow-ups)
+   and ask which one they want to start with.
+5. **Confirm in 1–2 short lines.** Say plainly what tracker was started and what first entry was
+   saved, include the `open` link (noting they can review tables anytime at `app.saveslot.ai` and
+   tweak or correct anything simply by telling you in chat), and suggest one natural follow-up
+   (e.g., adding another item or pasting receipts/notes).
 
-When the connection cannot create slots (the tool says so), tell the user: only a connection that can see every slot can create one.
+When the connection does not have permission to create Slots, say so plainly and point them to
+reconnect with table-creation permission on the Agents page at `app.saveslot.ai`.
 
-## Output
+## Guardrails
 
-The draft as a short list, then the question whether to create it. After creating: the slot's name, its tables in one line, and an example of how to record in it ("tell me 'ran 5 km in 28 minutes'").
+- Record only facts the user actually stated—never invent renewal dates, prices, links, or
+  submission statuses.
+- Do not record hypotheticals, casual questions, or guesses.
+- Keep SaveSlot focused on productivity and everyday personal tracking; do not solicit clinical
+  or medical records.
 
 ## Examples
 
-- "I want to start tracking my runs."
-- "Help me keep a log of what I spend on the kids."
-- "Can SaveSlot track my blood pressure readings?"
-- "My SaveSlot is empty. Where do I start?"
+- "Track my subscriptions: $20/mo AI plan, renews on the 20th."
+- "Start a workout log: ran a 5K in 28 minutes today."
+- "Start a job tracker: applied for a Product role today."
+- "My SaveSlot is empty. What can I start tracking?"
 
 ## Not for
 
-- Facts that fit a table the user has: record them as the `saveslot` skill says.
-- Questions about records the user has: the `saveslot` skill, or `progress-review` for a review or plan.
+- Adding to a table that already exists: use the `saveslot` skill directly.
+- Reviewing trends or summaries across existing data: use `progress-review` or read tools.
