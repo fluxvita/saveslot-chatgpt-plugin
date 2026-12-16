@@ -12,7 +12,7 @@ How the package is laid out, the rules it follows, the checks a pull request mus
 | `plugin/plugin.json` | The portable manifest ([Agent Plugins 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)). OpenAI settings are under `extensions["com.openai"]`: `interface` (the listing), `review` (test cases), `publication` (release notes, translations). |
 | `plugin/mcp.json` | The one remote MCP server and its OAuth settings (`extensions["com.openai"].auth`, client registration by CIMD). |
 | `plugin/skills/*/SKILL.md` | The skills: `saveslot`, `start-tracking` and `progress-review`. A public submission needs at least one. |
-| `plugin/assets/` | `logo.png` (primary icon) and `icon.png` (composer icon), 512×512 PNG. |
+| `plugin/assets/` | `logo.png` (primary icon) and `icon.png` (composer icon), 512×512 PNG. `logo.png` is the file saveslot.ai publishes as `icon-512.png`; `icon.png` is the same mark without the ground. |
 | `.agents/plugins/marketplace.json` | A local marketplace for testing the plugin from this repository (not part of the ZIP). |
 | `review/` | What is entered in the dashboard rather than packaged: annotation justifications, the test account's data, the demo script, the submission steps. Never credentials. |
 | `schemas/` | Copies of the two Agent Plugins 1.0.0 schemas, from agent-plugins.org, used by the validator. |
@@ -44,7 +44,7 @@ Node 24 (`.nvmrc`) and pnpm (`corepack enable`).
 ```sh
 pnpm install
 pnpm check        # tests, validation, ZIP build and archive check
-pnpm zip:final    # also the final-submission rules (needs the demo recording URL)
+pnpm zip:final    # also the final-submission rules (needs the demo recording URL, and logo.png must match saveslot.ai/icon-512.png)
 ```
 
 CI runs on every pull request: the title (`pnpm title "<title>"`), the sign-offs (`pnpm dco`), a secrets scan and `pnpm check`.
