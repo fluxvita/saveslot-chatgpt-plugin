@@ -8,7 +8,7 @@ The plugin has three parts, all in [`plugin/`](plugin):
 
 - [`mcp.json`](plugin/mcp.json): the SaveSlot MCP server, `https://api.saveslot.ai/mcp`, with OAuth sign-in. The tools themselves are served by SaveSlot; this repository does not run a server.
 - [`skills/saveslot/SKILL.md`](plugin/skills/saveslot/SKILL.md): when SaveSlot fits and how to read, record and correct with it.
-- [`skills/start-tracking/SKILL.md`](plugin/skills/start-tracking/SKILL.md): set up a new kind of record, with the user's agreement.
+- [`skills/start-tracking/SKILL.md`](plugin/skills/start-tracking/SKILL.md): set up a new kind of record when the user asks for one, from SaveSlot's built-in guides when one fits.
 - [`skills/progress-review/SKILL.md`](plugin/skills/progress-review/SKILL.md): a review, recap or plan built on the user's records.
 - [`plugin.json`](plugin/plugin.json): the listing (name, descriptions, icons, links), the review test cases and the release notes.
 
@@ -18,13 +18,13 @@ Once the plugin is published, find **SaveSlot** in the ChatGPT plugin directory,
 
 Then ask, for example, "How much did I spend on food this month?" or "Lunch was $12, add it to my expenses."
 
-You can see and revoke the connection on the Agents page at [app.saveslot.ai](https://app.saveslot.ai).
+It needs SaveSlot 0.5 or later, which `https://api.saveslot.ai/mcp` runs. You can see and revoke the connection on the My agents page at [app.saveslot.ai](https://app.saveslot.ai).
 
 ## What it does and does not do
 
 - It reads and writes only the SaveSlot account you connect.
 - It records what you say, not what it infers, and it does not write when you are only asking or supposing.
-- Changes keep their history and can be undone; new tables are created only after you agree to a draft.
+- Changes keep their history and can be undone. When you ask to track something new, it creates the tables and then tells you their fields and units, so you can ask for changes.
 
 ## Privacy
 

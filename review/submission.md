@@ -21,11 +21,11 @@ On the OpenAI side:
 
 ## Steps
 
-1. Test in ChatGPT: [chatgpt.com/plugins](https://chatgpt.com/plugins) → **Add custom MCP server** → `https://api.saveslot.ai/mcp`, OAuth → **Create as a plugin**. Run the eight test cases.
+1. Test in ChatGPT: [chatgpt.com/plugins](https://chatgpt.com/plugins) → **Add custom MCP server** → `https://api.saveslot.ai/mcp`, OAuth → **Create as a plugin**. Run the eight test cases and check that the tools each positive case calls match its `tools_triggered`; correct the case where they differ.
 2. Build the package: `pnpm zip:final` writes `dist/saveslot-chatgpt-plugin-<version>.zip` and checks it against the final submission rules.
 3. [platform.openai.com/plugins](https://platform.openai.com/plugins) → **Upload new or existing plugin** → choose the verified developer identity → upload the ZIP.
 4. **Metadata & Skills**: wait for the checks and the skill scan (up to two hours); fix findings in this repository and upload a new ZIP.
-5. **MCPs** → **Connect**: complete domain verification (the token goes at `https://api.saveslot.ai/.well-known/openai-apps-challenge`, plain text, nothing else), authorize, and wait for the tool scan. Fix findings on the server and **Rescan**.
+5. **MCPs** → **Connect**: complete domain verification (the token goes at `https://api.saveslot.ai/.well-known/openai-apps-challenge`, plain text, nothing else), authorize with all four permissions ticked (read, write, create slots and change their structure, delete records) so the scan lists every tool in [annotations.md](annotations.md), and wait for the tool scan. Fix findings on the server and **Rescan**.
 6. **Review information → Review details**: check the imported test cases, enter the test account's sign-in details, and the annotation justifications from [annotations.md](annotations.md).
 7. **Submit for review** and complete the policy attestations.
 8. After approval, **Publish plugin**.

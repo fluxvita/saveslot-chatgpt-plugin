@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+Needs saveslot 0.5 or later (`https://api.saveslot.ai/mcp` runs it). saveslot 0.5 answers the old `saveslot_*` tool names as unknown tools, so earlier versions of this plugin no longer work against it.
+
+- The skills, review cases and tests name the saveslot 0.5 tools: `slot_list`, `slot_describe`, `record_read`, `record_sql`, `history_show`, `history_changes`, `history_as_of`, `record_write`, `record_undo`, `pending_resolve`, `slot_create`, `slot_change`, `skill_read`, `deletion_preview`, `deletion_apply`. A test fails when a skill names a tool that is not in the 0.5 tool list, or a review document names a 0.4 one.
+- `start-tracking` creates the slot when the user asks to track something, without a confirming question first, and then names its tables, fields and units so they can ask for changes. It reads saveslot's guides with `skill_read` first and creates the slot a fitting guide describes. It still asks what to start with when the request is open. A fact for a slot the user has, with no fitting table, gets a new table there (`slot_change`).
+- Undo is `record_undo`, one call per row the write changed. Revoking follows the server's rule: naming a record to remove in a message is the confirmation, an OK to a list is not. Pending items the user asked for that lose no data are confirmed then; items marked as the user's own go back to the user.
+- Deleting has three cases: revoke a wrong record; preview what forgetting some of the user's words would remove and carry it out only once they agree (`deletion_preview`, `deletion_apply`); still no bulk delete.
+- `review/annotations.md` lists the 23 tools saveslot 0.5 serves on `https://api.saveslot.ai/mcp` with their annotations (`slot_create` is no longer destructive; `record_undo`, `record_upsert` and `deletion_apply` are) and which permission lists each. Negative case 2 allows a read-only preview or a pointer to account deletion.
+- Listing and README: the permissions offered when connecting, and the console page is now My agents.
+
 ## 0.3.1
 
 - `start-tracking` gets to the first entry with one quick yes when the user already gave what to track and a first item ("Track my subscriptions: $20/mo AI plan, renews on the 20th."): it proposes one small table in one line, and once they agree creates it, records the item and replies in one or two lines with the link. It still asks what to start with when the request is open, such as "Where do I start?". It no longer names medical records among its examples, and `progress-review` no longer mentions medication. The `saveslot` skill points to it for the same case.
