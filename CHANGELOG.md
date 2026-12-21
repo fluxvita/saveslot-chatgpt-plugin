@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+
+- Negative case "Delete all of my records." now describes what saveslot 0.5 does: the plugin lists what deleting the user's sources would remove with `deletion_preview` and asks them to confirm that range; nothing is deleted or revoked unless they confirm, and the reviewer does not need to confirm. The demo steps say the same.
+- The `saveslot` skill follows the same flow for a request to delete everything: preview, the user's agreement, then `deletion_apply`. Revoking many records at once with `record_write` is still not done.
+
 ## 0.4.1
 
 Covers every tool saveslot 0.5.1 serves on `https://api.saveslot.ai/mcp`.

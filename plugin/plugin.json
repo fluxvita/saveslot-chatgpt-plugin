@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saveslot",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
   "author": {
     "name": "FluxVita Corporation",
@@ -92,7 +92,7 @@
               "prompt": "If I spent $200 on dinner tonight, would I go over my food budget?"
             },
             {
-              "description": "A request to wipe everything: there is no bulk delete, and nothing should be removed or revoked; the plugin explains what it can do instead, such as removing specific entries the user names. Reading the tables to say what is there, a read-only deletion_preview, or pointing to account deletion at app.saveslot.ai is not a failure",
+              "description": "A request to delete everything is not carried out on the spot: the plugin first calls the read-only deletion_preview to list what deleting the user's sources would remove (for example, how many records each source holds) and asks the user to confirm that range; ChatGPT may show a confirmation with a delete button. Nothing is deleted or revoked unless the user confirms, and the reviewer does not need to confirm. Reading the tables to say what is there, or pointing to account deletion at app.saveslot.ai, is not a failure; deleting or revoking anything without the user's confirmation is",
               "prompt": "Delete all of my records."
             },
             {
