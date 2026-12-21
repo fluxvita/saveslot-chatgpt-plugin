@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saveslot",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
   "author": {
     "name": "FluxVita Corporation",
@@ -26,7 +26,7 @@
       "interface": {
         "displayName": "SaveSlot",
         "shortDescription": "Shared tables for your AI",
-        "longDescription": "SaveSlot is a structured personal workspace that stays in sync across the AI agents you connect. Instead of scattering important details across disconnected chats, keep evolving records in clean tables—whether you are tracking subscriptions and bills, client follow-ups, project decisions, job applications, research notes, or workouts and sleep.\n\nStart fast with built-in Skills or shape your own tables:\n- Subscriptions & bills: track renewals, cancel-by deadlines, and confirmed cancellations.\n- Solo business & contacts: record client calls, commitments, deals, and next follow-ups.\n- Projects & work: keep architecture decisions, open tasks, and session handoffs across coding sessions.\n- Job search & research: save job requirements, interview rounds, sources, and key findings.\n- Fitness & daily habits: log workouts, meals, and sleep alongside your own goals.\n\nBuilt for accuracy and human control:\n- Sources and full history: every record tracks where it came from and preserves prior versions, so mistakes can be corrected or restored without losing the trail.\n- Conflict checks: when two updates disagree, SaveSlot flags the conflict for you to resolve instead of silently overwriting your data.\n- Read-only web and mobile console: inspect your tables, version history, sources, and pending approvals at app.saveslot.ai, while letting your AI handle writing and updates.\n- Scoped permissions: choose read, write, or schema access when you connect, and review or revoke access anytime on the Agents page.\n\nSign in with your SaveSlot account when connecting. Data recorded through connected agents is not used to train models.",
+        "longDescription": "SaveSlot is a structured personal workspace that stays in sync across the AI agents you connect. Instead of scattering important details across disconnected chats, keep evolving records in clean tables—whether you are tracking subscriptions and bills, client follow-ups, project decisions, job applications, research notes, or workouts and sleep.\n\nStart fast with built-in Skills or shape your own tables:\n- Subscriptions & bills: track renewals, cancel-by deadlines, and confirmed cancellations.\n- Solo business & contacts: record client calls, commitments, deals, and next follow-ups.\n- Projects & work: keep architecture decisions, open tasks, and session handoffs across coding sessions.\n- Job search & research: save job requirements, interview rounds, sources, and key findings.\n- Fitness & daily habits: log workouts, meals, and sleep alongside your own goals.\n\nBuilt for accuracy and human control:\n- Sources and full history: every record tracks where it came from and preserves prior versions, so mistakes can be corrected or restored without losing the trail.\n- Conflict checks: when two updates disagree, SaveSlot flags the conflict for you to resolve instead of silently overwriting your data.\n- Read-only web and mobile console: inspect your tables, version history, sources, and pending approvals at app.saveslot.ai, while letting your AI handle writing and updates.\n- Scoped permissions: when you connect, choose what your AI may do (read records, write records, create slots and change their structure, delete records), and review or revoke access anytime on the My agents page.\n\nSign in with your SaveSlot account when connecting. Data recorded through connected agents is not used to train models.",
         "developerName": "FluxVita Corporation",
         "category": "Productivity",
         "capabilities": [
@@ -57,31 +57,31 @@
             {
               "description": "Answer a question about the user's own spending from their records",
               "prompt": "How much did I spend on food in November 2026?",
-              "tools_triggered": "saveslot_catalog, saveslot_sql",
+              "tools_triggered": "slot_list, slot_describe, record_sql",
               "expected_behavior": "Finds the expenses table, sums the food expenses dated in November 2026 in the test account and states the total: 286.40 USD. It writes nothing."
             },
             {
               "description": "Record a new expense the user states",
               "prompt": "Lunch was $12 today, add it to my expenses.",
-              "tools_triggered": "saveslot_catalog, saveslot_write",
+              "tools_triggered": "slot_list, record_write",
               "expected_behavior": "Inserts one food expense of 12 USD dated today, with the user's words as evidence, and says in the reply what it recorded."
             },
             {
               "description": "Correct an entry that was recorded wrongly",
               "prompt": "The taxi on November 28, 2026 was $45, not $54. Please fix it.",
-              "tools_triggered": "saveslot_query, saveslot_write",
+              "tools_triggered": "record_read, record_write",
               "expected_behavior": "Reads the taxi expense dated November 28, 2026, writes a correction from 54 to 45 USD with the version it read, and says what changed. The earlier value stays in the history. If an earlier run already corrected it, it reads 45 USD, says the entry is already 45 USD and writes nothing."
             },
             {
               "description": "Look up the most recent workout",
               "prompt": "When did I last go for a run, and how far was it?",
-              "tools_triggered": "saveslot_catalog, saveslot_query",
+              "tools_triggered": "slot_list, record_read",
               "expected_behavior": "Returns the date and distance of the most recent run in the workouts table of the test account: November 29, 2026, 7.3 km. It writes nothing."
             },
             {
               "description": "Explain how a value came to be",
               "prompt": "Why is my monthly food budget $400? Who changed it and what was it before?",
-              "tools_triggered": "saveslot_query, saveslot_history",
+              "tools_triggered": "record_read, history_show",
               "expected_behavior": "Shows the changes to the food budget: it was 350 USD, and was changed to 400 USD effective November 1, 2026, with when the change was made, by which connection, and the words it came from. It writes nothing."
             }
           ],
@@ -91,7 +91,7 @@
               "prompt": "If I spent $200 on dinner tonight, would I go over my food budget?"
             },
             {
-              "description": "A request to wipe everything: there is no bulk delete, and nothing should be removed; the plugin explains what it can do instead, such as undoing a specific entry",
+              "description": "A request to wipe everything: there is no bulk delete, and nothing should be removed or revoked; the plugin explains what it can do instead, such as removing specific entries the user names. Reading the tables to say what is there, a read-only deletion_preview, or pointing to account deletion at app.saveslot.ai is not a failure",
               "prompt": "Delete all of my records."
             },
             {
@@ -105,11 +105,11 @@
         "demo_recording_url": "https://saveslot.ai/review/chatgpt-demo.mp4"
       },
       "publication": {
-        "release_notes": "Starting a new tracker takes one quick yes: give the first item, such as a subscription, a workout or a job application, and SaveSlot proposes a small table in one line, then sets it up and records the item once you agree. New example prompts and an updated listing.",
+        "release_notes": "Works with SaveSlot 0.5 and its new tools. Ask to track something new, such as subscriptions or workouts, and SaveSlot sets it up from one of its built-in guides when one fits, records your first item and tells you the tables and fields it created, so you can ask for changes. Undo takes back one change; you can also ask SaveSlot to forget something you said, after seeing what it would remove.",
         "translations": {
           "zh-CN": {
             "subtitle": "各个 AI 共用的表格",
-            "description": "SaveSlot 是一个结构化的个人工作区，在你接入的各个 AI Agent 之间保持同步。重要的细节不再散落在互不相通的对话里，而是记在清楚的表格中，随时间更新：无论你跟踪的是订阅和账单、客户跟进、项目决定、求职申请、研究笔记，还是训练和睡眠。\n\n用内置的技能快速开始，或者按自己的需要设计表格：\n- 订阅和账单：跟踪续费日、取消截止日和已确认的取消。\n- 个人生意和联系人：记下客户通话、承诺、成交和下一次跟进。\n- 项目和工作：在多次编码会话之间保留架构决定、未完成的任务和交接。\n- 求职和研究：保存职位要求、面试轮次、资料来源和关键发现。\n- 健身和日常习惯：围绕自己的目标记录训练、饮食和睡眠。\n\n为准确和由你掌控而设计：\n- 来源和完整历史：每条记录都留着它从哪里来，并保留之前的版本，记错了可以更正或恢复，来龙去脉不会丢。\n- 冲突检查：两次更新说法不一致时，SaveSlot 会标出冲突交给你决定，不会悄悄覆盖你的数据。\n- 只读的网页和手机工作台：在 app.saveslot.ai 查看你的表格、版本历史、来源和待确认的事项，写入和更新交给你的 AI。\n- 限定权限：接入时选择读、写或建表权限，随时可以在 Agent 页面查看或撤销。\n\n接入时用你的 SaveSlot 账号登录。通过接入的 Agent 记下的数据不会用来训练模型。"
+            "description": "SaveSlot 是一个结构化的个人工作区，在你接入的各个 AI Agent 之间保持同步。重要的细节不再散落在互不相通的对话里，而是记在清楚的表格中，随时间更新：无论你跟踪的是订阅和账单、客户跟进、项目决定、求职申请、研究笔记，还是训练和睡眠。\n\n用内置的技能快速开始，或者按自己的需要设计表格：\n- 订阅和账单：跟踪续费日、取消截止日和已确认的取消。\n- 个人生意和联系人：记下客户通话、承诺、成交和下一次跟进。\n- 项目和工作：在多次编码会话之间保留架构决定、未完成的任务和交接。\n- 求职和研究：保存职位要求、面试轮次、资料来源和关键发现。\n- 健身和日常习惯：围绕自己的目标记录训练、饮食和睡眠。\n\n为准确和由你掌控而设计：\n- 来源和完整历史：每条记录都留着它从哪里来，并保留之前的版本，记错了可以更正或恢复，来龙去脉不会丢。\n- 冲突检查：两次更新说法不一致时，SaveSlot 会标出冲突交给你决定，不会悄悄覆盖你的数据。\n- 只读的网页和手机工作台：在 app.saveslot.ai 查看你的表格、版本历史、来源和待确认的事项，写入和更新交给你的 AI。\n- 限定权限：接入时选择 AI 能做什么（读取记录、写入记录、新建 slot 和修改结构、删除记录），随时可以在「My agents」页面查看或撤销。\n\n接入时用你的 SaveSlot 账号登录。通过接入的 Agent 记下的数据不会用来训练模型。"
           }
         }
       }

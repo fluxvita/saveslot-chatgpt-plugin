@@ -15,11 +15,30 @@ const skill = readFileSync(join(plugin, 'skills/saveslot/SKILL.md'), 'utf8')
 const SKILLS = ['saveslot', 'start-tracking', 'progress-review']
 const skills = SKILLS.map((name) => [name, readFileSync(join(plugin, `skills/${name}/SKILL.md`), 'utf8')])
 
-// The tools the SaveSlot MCP server exposes (fluxvita/saveslot, packages/server/src/mcp/tools.ts).
+// The tools SaveSlot 0.5 lists over MCP to a connection with read, write, schema and delete
+// permissions (fluxvita/saveslot v0.5.1, packages/server/src/mcp/__golden__/tools-list-*.txt), plus
+// the two listed only where linked tables are configured. record_lookup and the artifact_* tools
+// are not served by 0.5.1, so a skill that names them fails here.
 const TOOLS = [
-  'saveslot_catalog', 'saveslot_query', 'saveslot_sql', 'saveslot_history', 'saveslot_sources',
-  'saveslot_pending', 'saveslot_write', 'saveslot_resolve', 'saveslot_schema_draft',
+  'slot_list', 'slot_describe', 'slot_definition',
+  'record_read', 'record_sql',
+  'history_show', 'history_as_of', 'history_changes',
+  'source_find', 'source_get',
+  'pending_list', 'pending_show', 'pending_resolve',
+  'record_write', 'record_undo', 'record_upsert',
+  'slot_create', 'slot_change',
+  'deletion_preview', 'deletion_apply',
+  'skill_read',
+  'channel_list', 'channel_tables',
 ]
+// The 0.4 names, answered as unknown tools by 0.5.
+const OLD_TOOLS = /\bsaveslot_(catalog|query|sql|history|sources|pending|write|resolve|schema_draft|channels)\b/
+
+// Every `name` in backticks that looks like a tool (group_action, lower case), minus the SQL
+// functions of record_sql and the parameter values the skills spell out.
+const NOT_TOOLS = new Set(['saveslot_today', 'saveslot_now', 'my_last_read', 'include_later', 'confirm_url'])
+const toolsNamed = (text) =>
+  [...text.matchAll(/`([a-z]+_[a-z_]+)(?:\(\))?`/g)].map(([, name]) => name).filter((name) => !NOT_TOOLS.has(name))
 
 test('the package passes the directory submission rules', () => {
   assert.deepEqual(validate(plugin), [])
@@ -33,13 +52,40 @@ test('the review cases name only SaveSlot tools', () => {
   }
 })
 
-test('every skill names only SaveSlot tools', () => {
-  // saveslot_today() and saveslot_now() are SQL functions of saveslot_sql, not tools.
-  const sqlFunctions = ['saveslot_today', 'saveslot_now']
+test('every tool a skill names is in the saveslot 0.5 tool list', () => {
   for (const [name, text] of skills) {
-    for (const [tool] of text.matchAll(/saveslot_[a-z_]+/g)) {
-      if (!sqlFunctions.includes(tool)) assert.ok(TOOLS.includes(tool), `${name}: ${tool}`)
-    }
+    const named = toolsNamed(text)
+    assert.ok(named.length > 0, `${name} names no tool`)
+    for (const tool of named) assert.ok(TOOLS.includes(tool), `${name}: ${tool} is not a saveslot 0.5 tool`)
+  }
+})
+
+test('no skill, review case or review document names a 0.4 tool', () => {
+  const texts = [
+    ...skills,
+    ['plugin.json', JSON.stringify(manifest)],
+    ...['annotations.md', 'submission.md', 'demo.md', 'test-account.md'].map((f) => [
+      f, readFileSync(new URL(`../review/${f}`, import.meta.url), 'utf8'),
+    ]),
+  ]
+  for (const [name, text] of texts) assert.doesNotMatch(text, OLD_TOOLS, name)
+})
+
+test('review/annotations.md has a row for every tool the server lists for this submission', () => {
+  const doc = readFileSync(new URL('../review/annotations.md', import.meta.url), 'utf8')
+  const rows = new Map(
+    [...doc.matchAll(/^\| `([a-z_]+)` \| (true|false) \| (true|false) \| (true|false) \|/gm)].map(([, t, ro, de, ow]) => [t, { ro, de, ow }]),
+  )
+  const linked = ['channel_list', 'channel_tables']
+  assert.deepEqual([...rows.keys()].sort(), TOOLS.filter((t) => !linked.includes(t)).sort())
+  for (const [tool, { ro, de, ow }] of rows) {
+    assert.equal(ow, 'false', tool)
+    if (ro === 'true') assert.equal(de, 'false', tool)
+  }
+  // The 0.5 values that changed from 0.4: creating a slot is not destructive, undoing is.
+  assert.equal(rows.get('slot_create').de, 'false')
+  for (const t of ['record_write', 'record_undo', 'record_upsert', 'pending_resolve', 'slot_change', 'deletion_apply']) {
+    assert.equal(rows.get(t).de, 'true', t)
   }
 })
 
@@ -57,8 +103,10 @@ test('the package ships exactly the skills the saveslot skill points to', () => 
 test('the other skills keep to the trigger and agreement rules', () => {
   const [, start] = skills.find(([n]) => n === 'start-tracking')
   const [, review] = skills.find(([n]) => n === 'progress-review')
-  assert.match(start, /ask for a quick yes in one line/)
-  assert.match(start, /As soon as they confirm, call `saveslot_schema_draft`/)
+  assert.match(start, /call `skill_read` to list SaveSlot's guides/i)
+  assert.match(start, /call `slot_create` and log their first entry with `record_write` in the same turn,\s+without asking first/)
+  assert.match(start, /Name the tracker, its tables, the fields in plain\s+words and their units/)
+  assert.doesNotMatch(start, /quick yes|As soon as they confirm/)
   assert.match(start, /Ask only when the request is open-ended/)
   assert.match(start, /Record only facts the user actually stated/)
   assert.match(start, /do not solicit clinical\s+or medical records/)
@@ -76,9 +124,11 @@ test('the skill says when SaveSlot fits without pressing the model', () => {
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /what you inferred and the user did not say/)
   assert.match(skill, /follow the `start-tracking` skill/)
-  assert.match(skill, /once they say yes, creates it/)
+  assert.match(skill, /it creates the slot, records the first item and then says what it set up/)
   assert.match(skill, /case included/)
   assert.match(skill, /Revoke only records the user names one by one/)
+  assert.match(skill, /an OK to a list you drew up is not/)
+  assert.doesNotMatch(skill, /after they confirm the list/)
   assert.match(skill, /Leave out internal identifiers/)
 })
 
@@ -89,6 +139,8 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
   assert.match(skill, /record IDs such as `r_…`, write numbers such as `#12`, `ver`, `sv`/)
   assert.match(skill, /report the number it returns rather than adding rows up yourself/)
   assert.match(skill, /saveslot_today\(\)/)
+  assert.match(skill, /`deletion_apply` only once they agree/)
+  assert.match(skill, /undo it with `record_undo`, one call per row it changed/)
   assert.match(skill, /give the answer in your reply itself/)
 })
 

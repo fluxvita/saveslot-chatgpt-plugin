@@ -15,45 +15,49 @@ user connects can read, update and review the same copy.
 
 ## Tools
 
-- `saveslot_catalog`: inspect existing Slots and tables before creating anything new.
-- `saveslot_schema_draft`: create the new Slot and starter table(s).
-- `saveslot_write`: log the first entry (or entries) the user already provided.
+- `slot_list`: see the existing slots and tables before creating anything new.
+- `skill_read`: SaveSlot's guides to keeping a kind of record (subscriptions and bills, workouts,
+  job search, clients, projects and more); list them, then read the one that fits.
+- `slot_create`: create the new slot and its starter table(s).
+- `slot_change`: add a table to a slot the user already has.
+- `record_write`: log the first entry (or entries) the user already provided.
 
 ## How it should feel
 
 Make the first turn feel effortless and immediate—like a sharp assistant getting organized for
 them, never like a database wizard. Speak everyday words in the user's language; leave out
-internal terms (table names, column types, schema syntax, storage keys) unless the user asks.
+column types, keys and schema syntax unless the user asks.
 
 ## Steps
 
-1. **Check existing Slots first.** Call `saveslot_catalog`. If an existing table already fits what
-   the user described, record there directly instead of creating a duplicate Slot.
-2. **Start lean—1 to 2 tables max on day one.** Match recognized everyday workflows cleanly:
-   - *Subscriptions & renewals*: one table for plans/bills (`name`, `amount`, `currency`,
-     `frequency`, `next_payment`, `act_by`, `status`, `notes`) plus a deterministic monthly-burn
-     summary if helpful.
-   - *Workouts, meals & sleep*: one goal-shaped log table (`date`, activity/meal in the user's own
-     words, key numbers, `basis` for estimates vs stated values).
-   - *Job search*: one `job_applications` table (`company`, `role`, `status`, `date_applied`,
-     `salary_range`, `next_step`, `jd_snapshot`).
-   - *Clients & follow-ups*: `contacts` (with `company` inline) and `interactions` (tagging
-     whether the next move is on the user or the contact).
-   - *Projects & work*: `decisions` (what was decided, why, status) and `handoffs`.
-   - *Anything else*: one minimal table with only the fields needed for what they mentioned.
-3. **Confirm in one short sentence before creating, then create and log together.**
-   When the user already gave a clear request and first item (for example, *"Track my subscriptions: $20/mo AI plan, renews on the 20th"*), propose the minimal table and ask for a quick yes in one line—for example: *"Create a subscriptions table (name, amount, renewal date) and save this entry?"* (asking their city/time zone only if needed and unknown). As soon as they confirm, call `saveslot_schema_draft` and immediately log their first entry with `saveslot_write`.
+1. **Check existing slots first.** Call `slot_list`. If an existing table already fits what the
+   user described, record there directly instead of creating a duplicate. If a slot they have
+   covers it but no table there fits, add the table with `slot_change` and record there.
+2. **Look for a guide.** Call `skill_read` to list SaveSlot's guides. If one fits what the user
+   described, read it and create the slot it describes. Otherwise draft the smallest slot that
+   holds what they mentioned: one or two tables, only the fields needed, a one-sentence
+   description of what it records and not, and units where there are quantities.
+3. **Create it when they asked for it.** When the user asked to track this kind of thing or gave a
+   first item to keep (for example, *"Track my subscriptions: $20/mo AI plan, renews on the
+   20th"*), call `slot_create` and log their first entry with `record_write` in the same turn,
+   without asking first. Ask first only when it is unclear they want it kept (a passing mention, a
+   question, a supposition), or when the time zone is needed and unknown. Show a plan before
+   creating only when they ask to see one.
 4. **Ask only when the request is open-ended.** If the user has an empty SaveSlot and only says
    *"Hi"* or *"Where do I start?"*, reply in 1–2 friendly sentences offering 3–4 concrete starter
    ideas (subscriptions & renewals, workouts & meals, job applications, or client follow-ups)
    and ask which one they want to start with.
-5. **Confirm in 1–2 short lines.** Say plainly what tracker was started and what first entry was
-   saved, include the `open` link (noting they can review tables anytime at `app.saveslot.ai` and
-   tweak or correct anything simply by telling you in chat), and suggest one natural follow-up
-   (e.g., adding another item or pasting receipts/notes).
+5. **Say what was set up, in 1–2 short lines.** Name the tracker, its tables, the fields in plain
+   words and their units, and the first entry saved, so they can ask for changes—for example:
+   *"Started a subscriptions tracker: one table of plans with name, price (USD a month) and
+   renewal day. Saved your AI plan, $20, renews on the 20th."* Mention that they can see it at
+   `app.saveslot.ai` and change anything by telling you, and suggest one natural follow-up (adding
+   another item, pasting receipts or notes).
 
-When the connection does not have permission to create Slots, say so plainly and point them to
-reconnect with table-creation permission on the Agents page at `app.saveslot.ai`.
+When `slot_create` is refused for a missing permission, say so plainly: they can remove SaveSlot in
+ChatGPT and add it again with "Create slots and change their structure" ticked. When it is refused
+because the connection covers only some slots, they can widen it to all slots on the My agents page
+at `app.saveslot.ai`.
 
 ## Guardrails
 

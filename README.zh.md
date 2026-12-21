@@ -8,7 +8,7 @@ SaveSlot 的 ChatGPT 插件：提交到 OpenAI 插件目录（ChatGPT 和 Codex 
 
 - [`mcp.json`](plugin/mcp.json)：SaveSlot 的 MCP 服务 `https://api.saveslot.ai/mcp`，用 OAuth 登录。工具由 SaveSlot 服务端提供，本仓库不运行服务。
 - [`skills/saveslot/SKILL.md`](plugin/skills/saveslot/SKILL.md)：什么时候适合用 SaveSlot，怎么查、怎么记、怎么改。
-- [`skills/start-tracking/SKILL.md`](plugin/skills/start-tracking/SKILL.md)：经用户同意，开始记一类新的东西。
+- [`skills/start-tracking/SKILL.md`](plugin/skills/start-tracking/SKILL.md)：用户要记一类新的东西时建好地方，有合适的 SaveSlot 内置指南就照它建。
 - [`skills/progress-review/SKILL.md`](plugin/skills/progress-review/SKILL.md)：根据用户的记录做回顾、总结或计划。
 - [`plugin.json`](plugin/plugin.json)：上架信息（名称、介绍、图标、链接）、审核测试用例和发布说明。
 
@@ -18,13 +18,13 @@ SaveSlot 的 ChatGPT 插件：提交到 OpenAI 插件目录（ChatGPT 和 Codex 
 
 然后问一句，比如「这个月吃饭花了多少？」或「午饭 12 美元，记到开销里」。
 
-在 [app.saveslot.ai](https://app.saveslot.ai) 的 Agent 页面可以查看和撤销这个连接。
+需要 SaveSlot 0.5 或更新的版本，`https://api.saveslot.ai/mcp` 已是。在 [app.saveslot.ai](https://app.saveslot.ai) 的「My agents」页面可以查看和撤销这个连接。
 
 ## 做什么、不做什么
 
 - 只读写你接入的那个 SaveSlot 账号。
 - 只记你说出来的，不记推断出来的；你只是在提问或假设时不写入。
-- 每次修改都保留历史，可以撤销；新建表要你同意草稿后才创建。
+- 每次修改都保留历史，可以撤销。你说要记一类新东西时，它直接建表，建完告诉你有哪些字段和单位，想改再说。
 
 ## 隐私
 
