@@ -111,7 +111,7 @@ Which tools the scan lists depends on the permissions granted when connecting: e
 - Not open-world: it reads only the user's own SaveSlot account.
 
 **channel_tables**
-- Read-only: lists the tables one of the user's data sources offers, with their fields; it reads no records and changes nothing.
+- Read-only: lists the tables one of the user's data sources offers, with their fields; it reads no records and changes nothing. The plugin's skill uses it to add a connected source's tables to one of the user's slots; the adding itself is `slot_change`.
 - Not destructive: it only reads.
 - Not open-world: it reads only the user's own SaveSlot account.
 
@@ -131,7 +131,7 @@ Which tools the scan lists depends on the permissions granted when connecting: e
 - Not open-world: it acts only on the user's own SaveSlot account and sends nothing elsewhere.
 
 **record_upsert**
-- Not read-only: it adds or updates records fetched from another system, matched by that system's key.
+- Not read-only: it adds or updates records fetched from another system, matched by that system's key. The plugin's skill uses it only for a batch fetched with another tool, never for what the user says (`record_write`).
 - Destructive: an update replaces the current value of a matching record. A record changed in SaveSlot since it was last handed over becomes a candidate for the user instead of being overwritten, and records the user revoked are skipped.
 - Not open-world: it acts only on the user's own SaveSlot account and sends nothing elsewhere.
 

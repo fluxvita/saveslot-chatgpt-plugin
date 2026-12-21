@@ -21,6 +21,8 @@ user connects can read, update and review the same copy.
 - `slot_create`: create the new slot and its starter table(s).
 - `slot_change`: add a table to a slot the user already has.
 - `record_write`: log the first entry (or entries) the user already provided.
+- `channel_list`, `channel_tables`: when the user says the data comes from an app or device they
+  connected to SaveSlot, find that source and its tables.
 
 ## How it should feel
 
@@ -36,7 +38,10 @@ column types, keys and schema syntax unless the user asks.
 2. **Look for a guide.** Call `skill_read` to list SaveSlot's guides. If one fits what the user
    described, read it and create the slot it describes. Otherwise draft the smallest slot that
    holds what they mentioned: one or two tables, only the fields needed, a one-sentence
-   description of what it records and not, and units where there are quantities.
+   description of what it records and not, and units where there are quantities. When they say
+   the data comes from an app or device they connected, look it up with `channel_list`; once the
+   slot exists, add that source's tables to it as linked tables, as the `saveslot` skill's
+   "Connected data sources" says, and name them among what was set up.
 3. **Create it when they asked for it.** When the user asked to track this kind of thing or gave a
    first item to keep (for example, *"Track my subscriptions: $20/mo AI plan, renews on the
    20th"*), call `slot_create` and log their first entry with `record_write` in the same turn,

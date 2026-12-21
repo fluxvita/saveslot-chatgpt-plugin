@@ -25,6 +25,8 @@ It needs SaveSlot 0.5 or later, which `https://api.saveslot.ai/mcp` runs. You ca
 - It reads and writes only the SaveSlot account you connect.
 - It records what you say, not what it infers, and it does not write when you are only asking or supposing.
 - Changes keep their history and can be undone. When you ask to track something new, it creates the tables and then tells you their fields and units, so you can ask for changes.
+- It can show what waits for you to decide (a conflict, a change awaiting your OK) and find the words you said that a record came from.
+- Data sources: when you have connected an app or device to SaveSlot, it can add that source's tables to the slot they fit, read-only, and tell you what it added. It can also list the sources you can connect and the page where you connect each; connecting is yours to do.
 
 ## Privacy
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "saveslot",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Read and record the user's SaveSlot: their long-term record of spending, budgets, workouts, tasks, projects and anything else they track, shared by every agent they use, each value with its sources and history.",
   "author": {
     "name": "FluxVita Corporation",
@@ -35,7 +35,8 @@
           "Correct or undo entries",
           "Show the history of a value",
           "Set up new tables to track",
-          "Review progress against your budgets and goals"
+          "Review progress against your budgets and goals",
+          "Bring in tables from data sources you connect"
         ],
         "websiteURL": "https://saveslot.ai",
         "supportURL": "https://saveslot.ai/support",
@@ -105,7 +106,7 @@
         "demo_recording_url": "https://saveslot.ai/review/chatgpt-demo.mp4"
       },
       "publication": {
-        "release_notes": "Works with SaveSlot 0.5 and its new tools. Ask to track something new, such as subscriptions or workouts, and SaveSlot sets it up from one of its built-in guides when one fits, records your first item and tells you the tables and fields it created, so you can ask for changes. Undo takes back one change; you can also ask SaveSlot to forget something you said, after seeing what it would remove.",
+        "release_notes": "Ask what is waiting for you to decide, or which of your own words a record came from. When you have connected an app or device to SaveSlot as a data source, SaveSlot can add its tables to the slot they fit and tell you what it added, or name sources you could connect and where. Works with SaveSlot 0.5: ask to track something new and SaveSlot sets it up from one of its built-in guides when one fits, records your first item and tells you the tables and fields it created. Undo takes back one change; you can also ask SaveSlot to forget something you said, after seeing what it would remove.",
         "translations": {
           "zh-CN": {
             "subtitle": "各个 AI 共用的表格",
