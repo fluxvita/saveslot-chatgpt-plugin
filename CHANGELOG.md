@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1
+
+Covers every tool saveslot 0.5.1 serves on `https://api.saveslot.ai/mcp`.
+
+- Data sources: the `saveslot` skill says how to use `channel_list` and `channel_tables`. When a source the user connected fits one of their slots, all its tables go into that slot as linked tables in one `slot_change`, at once, and the user is told afterwards what was added; two sources of the same kind are both taken; a newer source structure is taken with `refresh`; linked tables are read like others and not written to. A slot that would gain from an unconnected source gets a few named, each with its `connect_at` page. `start-tracking` adds a connected source's tables to a new slot when the user says the data comes from it. The README and the listing say so.
+- The `saveslot` skill now also names `source_find` and `source_get` (the user's words and files behind the records), `pending_list` and `pending_show` (what waits for the user, one item at a time), `slot_definition` (the document `slot_change` takes) and `record_upsert` (a batch fetched from another system, by its key). It follows saveslot's rules on a record someone else changed after the user spoke (tell them and write once they answer), on passing back `sv` with `ver`, and on a device's readings (one summary per activity or day).
+- A test fails when one of the 23 tools is neither named in a skill nor listed, with a reason, as not needing one.
+
 ## 0.4.0
 
 Needs saveslot 0.5 or later (`https://api.saveslot.ai/mcp` runs it). saveslot 0.5 answers the old `saveslot_*` tool names as unknown tools, so earlier versions of this plugin no longer work against it.

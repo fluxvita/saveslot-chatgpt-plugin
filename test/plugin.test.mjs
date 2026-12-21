@@ -36,7 +36,7 @@ const OLD_TOOLS = /\bsaveslot_(catalog|query|sql|history|sources|pending|write|r
 
 // Every `name` in backticks that looks like a tool (group_action, lower case), minus the SQL
 // functions of record_sql and the parameter values the skills spell out.
-const NOT_TOOLS = new Set(['saveslot_today', 'saveslot_now', 'my_last_read', 'include_later', 'confirm_url'])
+const NOT_TOOLS = new Set(['saveslot_today', 'saveslot_now', 'my_last_read', 'include_later', 'confirm_url', 'connect_at'])
 const toolsNamed = (text) =>
   [...text.matchAll(/`([a-z]+_[a-z_]+)(?:\(\))?`/g)].map(([, name]) => name).filter((name) => !NOT_TOOLS.has(name))
 
@@ -58,6 +58,31 @@ test('every tool a skill names is in the saveslot 0.5 tool list', () => {
     assert.ok(named.length > 0, `${name} names no tool`)
     for (const tool of named) assert.ok(TOOLS.includes(tool), `${name}: ${tool} is not a saveslot 0.5 tool`)
   }
+})
+
+// Tools no skill needs to name, each with the reason. Empty while every tool has a place in a skill;
+// a tool added here needs a reason a reviewer can check.
+const NOT_IN_SKILLS = new Map([])
+
+test('every saveslot 0.5 tool is named in a skill, or listed with a reason as not needing one', () => {
+  const named = new Set(skills.flatMap(([, text]) => toolsNamed(text)))
+  for (const [tool, reason] of NOT_IN_SKILLS) {
+    assert.ok(TOOLS.includes(tool), `${tool} is not a saveslot 0.5 tool`)
+    assert.ok(reason.trim().length > 0, `${tool} needs a reason`)
+    assert.ok(!named.has(tool), `${tool} is named in a skill; take it off NOT_IN_SKILLS`)
+  }
+  for (const tool of TOOLS) assert.ok(named.has(tool) || NOT_IN_SKILLS.has(tool), `no skill names ${tool}`)
+})
+
+test('the skill covers data sources as saveslot 0.5 describes them', () => {
+  assert.match(skill, /## Connected data sources/)
+  assert.match(skill, /Add all of them to that slot in one `slot_change` that only adds linked tables/)
+  assert.match(skill, /do it without asking first and then tell them what was added/)
+  assert.match(skill, /`connect_at`/)
+  assert.match(skill, /Write nothing to it/)
+  assert.match(skill, /tell the user what it is now and who changed it, and write once they answer/)
+  assert.match(skill, /one summary per activity or day/)
+  assert.match(skill, /What the user says goes in with `record_write`/)
 })
 
 test('no skill, review case or review document names a 0.4 tool', () => {
