@@ -8,7 +8,7 @@ Needs saveslot 0.5 or later (`https://api.saveslot.ai/mcp` runs it). saveslot 0.
 - `start-tracking` creates the slot when the user asks to track something, without a confirming question first, and then names its tables, fields and units so they can ask for changes. It reads saveslot's guides with `skill_read` first and creates the slot a fitting guide describes. It still asks what to start with when the request is open. A fact for a slot the user has, with no fitting table, gets a new table there (`slot_change`).
 - Undo is `record_undo`, one call per row the write changed. Revoking follows the server's rule: naming a record to remove in a message is the confirmation, an OK to a list is not. Pending items the user asked for that lose no data are confirmed then; items marked as the user's own go back to the user.
 - Deleting has three cases: revoke a wrong record; preview what forgetting some of the user's words would remove and carry it out only once they agree (`deletion_preview`, `deletion_apply`); still no bulk delete.
-- `review/annotations.md` lists the 21 tools of saveslot 0.5 with their annotations (`slot_create` is no longer destructive; `record_undo`, `record_upsert` and `deletion_apply` are) and which permission lists each. Negative case 2 allows a read-only preview or a pointer to account deletion.
+- `review/annotations.md` lists the 23 tools saveslot 0.5 serves on `https://api.saveslot.ai/mcp` with their annotations (`slot_create` is no longer destructive; `record_undo`, `record_upsert` and `deletion_apply` are) and which permission lists each. Negative case 2 allows a read-only preview or a pointer to account deletion.
 - Listing and README: the permissions offered when connecting, and the console page is now My agents.
 
 ## 0.3.1

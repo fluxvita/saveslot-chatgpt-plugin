@@ -10,7 +10,7 @@ Rules applied ([remote MCP review requirements](https://developers.openai.com/pl
 
 Every tool acts only on the SaveSlot account the user connected, so every tool has `openWorldHint: false`. The values below are those SaveSlot 0.5 advertises (`tools/list` on `https://api.saveslot.ai/mcp`); the server also marks every write tool `idempotentHint: true`, since a retry with the same `idempotency_key` is not applied twice.
 
-Which tools the scan lists depends on the permissions granted when connecting: every connection gets the read tools; "Write records" adds `record_write`, `record_undo`, `record_upsert` and `pending_resolve`; "Create slots and change their structure" adds `slot_create`, `slot_change`, `skill_read` and `pending_resolve`; "Delete records" adds `deletion_apply` and `pending_resolve` (to cancel a deletion). Connect with all four to scan all 21. `channel_list` and `channel_tables` appear only where linked tables are configured, and the Artifact tools only once Artifacts ship; neither is part of this submission.
+Which tools the scan lists depends on the permissions granted when connecting: every connection gets the read tools; "Write records" adds `record_write`, `record_undo`, `record_upsert` and `pending_resolve`; "Create slots and change their structure" adds `slot_create`, `slot_change`, `skill_read` and `pending_resolve`; "Delete records" adds `deletion_apply` and `pending_resolve` (to cancel a deletion). `channel_list` and `channel_tables` are listed where the server has data sources configured, as `https://api.saveslot.ai/mcp` has, to every connection. Connect with all four to scan all 23. The Artifact tools appear only once Artifacts ship and are not part of this submission.
 
 | Tool | readOnly | destructive | openWorld | Listed with |
 | --- | --- | --- | --- | --- |
@@ -27,6 +27,8 @@ Which tools the scan lists depends on the permissions granted when connecting: e
 | `pending_list` | true | false | false | every connection |
 | `pending_show` | true | false | false | every connection |
 | `deletion_preview` | true | false | false | every connection |
+| `channel_list` | true | false | false | every connection |
+| `channel_tables` | true | false | false | every connection |
 | `skill_read` | true | false | false | "Create slots and change their structure" |
 | `record_write` | false | true | false | "Write records" |
 | `record_undo` | false | true | false | "Write records" |
@@ -103,10 +105,20 @@ Which tools the scan lists depends on the permissions granted when connecting: e
 - Not destructive: it only reads.
 - Not open-world: it reads only the user's own SaveSlot account.
 
+**channel_list**
+- Read-only: lists the data sources the user's account can connect and their connection status; it reads no records and changes nothing.
+- Not destructive: it only reads.
+- Not open-world: it reads only the user's own SaveSlot account.
+
+**channel_tables**
+- Read-only: lists the tables one of the user's data sources offers, with their fields; it reads no records and changes nothing.
+- Not destructive: it only reads.
+- Not open-world: it reads only the user's own SaveSlot account.
+
 **skill_read**
 - Read-only: lists SaveSlot's own guides to keeping a kind of record, or reads one. The guides are static text shipped with SaveSlot; it reads no user data and changes nothing.
 - Not destructive: it only reads.
-- Not open-world: it reads only the user's own SaveSlot account.
+- Not open-world: it reads only SaveSlot's own guides, through the user's connection, and sends nothing elsewhere.
 
 **record_write**
 - Not read-only: it inserts, updates, corrects and revokes records in the user's account.

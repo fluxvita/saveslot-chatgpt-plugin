@@ -71,13 +71,13 @@ test('no skill, review case or review document names a 0.4 tool', () => {
   for (const [name, text] of texts) assert.doesNotMatch(text, OLD_TOOLS, name)
 })
 
-test('review/annotations.md has a row for every tool the server lists for this submission', () => {
+test('review/annotations.md has a row for every tool the hosted server lists', () => {
   const doc = readFileSync(new URL('../review/annotations.md', import.meta.url), 'utf8')
   const rows = new Map(
     [...doc.matchAll(/^\| `([a-z_]+)` \| (true|false) \| (true|false) \| (true|false) \|/gm)].map(([, t, ro, de, ow]) => [t, { ro, de, ow }]),
   )
-  const linked = ['channel_list', 'channel_tables']
-  assert.deepEqual([...rows.keys()].sort(), TOOLS.filter((t) => !linked.includes(t)).sort())
+  // The hosted server has data sources configured, so channel_list and channel_tables are listed too.
+  assert.deepEqual([...rows.keys()].sort(), [...TOOLS].sort())
   for (const [tool, { ro, de, ow }] of rows) {
     assert.equal(ow, 'false', tool)
     if (ro === 'true') assert.equal(de, 'false', tool)
