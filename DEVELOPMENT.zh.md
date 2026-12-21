@@ -12,7 +12,7 @@
 | `plugin/plugin.json` | 通用清单（[Agent Plugins 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)）。OpenAI 的设置在 `extensions["com.openai"]` 下：`interface`（上架信息）、`review`（测试用例）、`publication`（发布说明、翻译）。 |
 | `plugin/mcp.json` | 唯一的远程 MCP 服务及其 OAuth 设置（`extensions["com.openai"].auth`，客户端用 CIMD 注册）。 |
 | `plugin/skills/*/SKILL.md` | 技能：`saveslot`、`start-tracking` 和 `progress-review`。公开提交至少要有一个。 |
-| `plugin/assets/` | `logo.png`（主图标）和 `icon.png`（输入框图标），512×512 PNG。 |
+| `plugin/assets/` | `logo.png`（主图标）和 `icon.png`（输入框图标），512×512 PNG。`logo.png` 就是 saveslot.ai 发布的 `icon-512.png`；`icon.png` 是去掉底色的同一图案。 |
 | `.agents/plugins/marketplace.json` | 用来从本仓库测试插件的本地插件市场（不进 ZIP）。 |
 | `review/` | 在控制台填、不进包的材料：工具注解的理由、测试账号的数据、演示脚本、提交步骤。不放任何凭据。 |
 | `schemas/` | Agent Plugins 1.0.0 两份 schema 的副本，来自 agent-plugins.org，校验脚本使用。 |
@@ -44,7 +44,7 @@ Node 24（`.nvmrc`）和 pnpm（`corepack enable`）。
 ```sh
 pnpm install
 pnpm check        # 测试、校验、打包和压缩包检查
-pnpm zip:final    # 另加最终提交的规则（需要演示视频链接）
+pnpm zip:final    # 另加最终提交的规则（需要演示视频链接，logo.png 要和 saveslot.ai/icon-512.png 一致）
 ```
 
 CI 在每个拉取请求上检查：标题（`pnpm title "<标题>"`）、签名（`pnpm dco`）、密钥扫描和 `pnpm check`。

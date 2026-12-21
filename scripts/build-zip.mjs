@@ -2,6 +2,8 @@
 // archive root. Then checks the archive the way the upload does (ZIP structure and limits,
 // developers.openai.com/plugins/deploy/submission-errors), unpacks it and validates what came out.
 //
+// With --final it also checks that the logo is the one saveslot.ai publishes (see logoProblems).
+//
 // Usage: node scripts/build-zip.mjs [--final]   writes dist/saveslot-chatgpt-plugin-<version>.zip
 
 import { execFileSync } from 'node:child_process'
@@ -41,6 +43,7 @@ for (const e of entries) {
   seen.add(key)
 }
 if (!entries.includes('plugin.json')) problems.push('plugin_manifest_missing: plugin.json is not at the archive root')
+if (final) problems.push(...(await logoProblems()))
 
 const unpacked = mkdtempSync(join(tmpdir(), 'saveslot-chatgpt-zip-'))
 try {
@@ -58,3 +61,21 @@ if (problems.length > 0) {
 }
 console.log(`ZIP OK: ${out.slice(repo.length + 1)} (${entries.length} files, ${size} bytes)`)
 for (const e of entries) console.log(`  ${e}`)
+
+// The directory and the composer show these icons, so a version that goes
+// out must carry the current SaveSlot logo. saveslot.ai publishes it as its 512 px app icon; the
+// package's logo.png must be that same file. Only the final build checks it: it needs the network.
+async function logoProblems() {
+  const url = 'https://saveslot.ai/icon-512.png'
+  const fix = `copy ${url} to plugin/assets/logo.png, and the same mark without the ground to plugin/assets/icon.png`
+  let site
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) })
+    if (!res.ok) return [`logo: could not read ${url} (HTTP ${res.status}); retry when saveslot.ai answers`]
+    site = Buffer.from(await res.arrayBuffer())
+  } catch (e) {
+    return [`logo: could not read ${url} (${e.message}); retry when saveslot.ai answers`]
+  }
+  const ours = readFileSync(join(src, 'assets/logo.png'))
+  return ours.equals(site) ? [] : [`logo: plugin/assets/logo.png is not the current SaveSlot logo; ${fix}`]
+}
