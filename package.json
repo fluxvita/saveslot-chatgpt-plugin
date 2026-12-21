@@ -1,6 +1,6 @@
 {
   "name": "saveslot-chatgpt-plugin",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "description": "The SaveSlot plugin for ChatGPT: the package uploaded to the OpenAI plugin directory, and the checks that keep it within the directory's rules.",
   "homepage": "https://github.com/fluxvita/saveslot-chatgpt-plugin#readme",
